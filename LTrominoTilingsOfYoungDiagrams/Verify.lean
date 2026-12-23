@@ -1,0 +1,145 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import LTrominoTilingsOfYoungDiagrams
+
+/-!
+# Axioms used by the proved theorems
+
+Each line should report only `propext`, `Classical.choice` and `Quot.sound`.
+-/
+
+#print axioms LTrominoTilingsOfYoungDiagrams.classification
+#print axioms LTrominoTilingsOfYoungDiagrams.five_square
+#print axioms LTrominoTilingsOfYoungDiagrams.exceptional_bound
+#print axioms LTrominoTilingsOfYoungDiagrams.exposed_column
+#print axioms LTrominoTilingsOfYoungDiagrams.exposed_column_pair
+#print axioms LTrominoTilingsOfYoungDiagrams.exposed_column_closes_far_edge
+#print axioms LTrominoTilingsOfYoungDiagrams.odd_strip_forces_third_cell
+#print axioms LTrominoTilingsOfYoungDiagrams.transpose_tiling
+#print axioms LTrominoTilingsOfYoungDiagrams.three_rows_odd_untileable
+#print axioms LTrominoTilingsOfYoungDiagrams.exceptional_one_untileable
+#print axioms LTrominoTilingsOfYoungDiagrams.diagram_card
+#print axioms LTrominoTilingsOfYoungDiagrams.IsTiling.area
+#print axioms LTrominoTilingsOfYoungDiagrams.necessary_conditions
+#print axioms LTrominoTilingsOfYoungDiagrams.hook_classification
+#print axioms LTrominoTilingsOfYoungDiagrams.exceptional_fifth_row
+#print axioms LTrominoTilingsOfYoungDiagrams.five_le_durfeeSide_iff
+#print axioms LTrominoTilingsOfYoungDiagrams.Tile.card_cells
+#print axioms LTrominoTilingsOfYoungDiagrams.IsTiling.next_row_at_top
+#print axioms LTrominoTilingsOfYoungDiagrams.single_three_untileable
+#print axioms LTrominoTilingsOfYoungDiagrams.mem_diagram_iff
+#print axioms LTrominoTilingsOfYoungDiagrams.mem_transpose_region
+#print axioms LTrominoTilingsOfYoungDiagrams.mem_transpose_tile
+#print axioms LTrominoTilingsOfYoungDiagrams.has_nw
+#print axioms LTrominoTilingsOfYoungDiagrams.has_ne
+#print axioms LTrominoTilingsOfYoungDiagrams.has_sw
+#print axioms LTrominoTilingsOfYoungDiagrams.has_se
+#print axioms LTrominoTilingsOfYoungDiagrams.Tile.has_bounds
+#print axioms LTrominoTilingsOfYoungDiagrams.Tile.has_row
+#print axioms LTrominoTilingsOfYoungDiagrams.Tile.has_next_row
+#print axioms LTrominoTilingsOfYoungDiagrams.Tile.has_col
+#print axioms LTrominoTilingsOfYoungDiagrams.Tile.has_next_col
+#print axioms LTrominoTilingsOfYoungDiagrams.same_box_meet
+#print axioms LTrominoTilingsOfYoungDiagrams.CoveredBy.mono
+#print axioms LTrominoTilingsOfYoungDiagrams.CoveredBy.congr
+#print axioms LTrominoTilingsOfYoungDiagrams.coveredBy_empty
+#print axioms LTrominoTilingsOfYoungDiagrams.coveredBy_single
+#print axioms LTrominoTilingsOfYoungDiagrams.CoveredBy.union
+#print axioms LTrominoTilingsOfYoungDiagrams.CoveredBy.split
+#print axioms LTrominoTilingsOfYoungDiagrams.CoveredBy.pick
+#print axioms LTrominoTilingsOfYoungDiagrams.CoveredBy.restrict
+#print axioms LTrominoTilingsOfYoungDiagrams.cover_step
+#print axioms LTrominoTilingsOfYoungDiagrams.cover_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.cover_complete
+#print axioms LTrominoTilingsOfYoungDiagrams.cols_cons
+#print axioms LTrominoTilingsOfYoungDiagrams.cols_nil
+#print axioms LTrominoTilingsOfYoungDiagrams.cols_map_range
+#print axioms LTrominoTilingsOfYoungDiagrams.cols_append
+#print axioms LTrominoTilingsOfYoungDiagrams.exists_submask
+#print axioms LTrominoTilingsOfYoungDiagrams.submask_iff
+#print axioms LTrominoTilingsOfYoungDiagrams.testBit_diff
+#print axioms LTrominoTilingsOfYoungDiagrams.sweep_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.sweep_complete
+#print axioms LTrominoTilingsOfYoungDiagrams.single_column
+#print axioms LTrominoTilingsOfYoungDiagrams.testBit_full
+#print axioms LTrominoTilingsOfYoungDiagrams.full_lt
+#print axioms LTrominoTilingsOfYoungDiagrams.has_transpose
+#print axioms LTrominoTilingsOfYoungDiagrams.Covered.transpose
+#print axioms LTrominoTilingsOfYoungDiagrams.Covered.lower
+#print axioms LTrominoTilingsOfYoungDiagrams.tileable_iff
+#print axioms LTrominoTilingsOfYoungDiagrams.Word.tail
+#print axioms LTrominoTilingsOfYoungDiagrams.Word.head
+#print axioms LTrominoTilingsOfYoungDiagrams.word_state
+#print axioms LTrominoTilingsOfYoungDiagrams.testBit_step
+#print axioms LTrominoTilingsOfYoungDiagrams.tableSound_entry
+#print axioms LTrominoTilingsOfYoungDiagrams.covered_empty_column
+#print axioms LTrominoTilingsOfYoungDiagrams.bites_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.bites_exact
+#print axioms LTrominoTilingsOfYoungDiagrams.chain_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.rowLength_cons_succ
+#print axioms LTrominoTilingsOfYoungDiagrams.rowLength_drop
+#print axioms LTrominoTilingsOfYoungDiagrams.rowLength_mem
+#print axioms LTrominoTilingsOfYoungDiagrams.rowLength_anti
+#print axioms LTrominoTilingsOfYoungDiagrams.lt_columnHeight
+#print axioms LTrominoTilingsOfYoungDiagrams.arm_cols
+#print axioms LTrominoTilingsOfYoungDiagrams.leg_cols
+#print axioms LTrominoTilingsOfYoungDiagrams.arm_word
+#print axioms LTrominoTilingsOfYoungDiagrams.leg_word
+#print axioms LTrominoTilingsOfYoungDiagrams.arm_countP
+#print axioms LTrominoTilingsOfYoungDiagrams.sum_letters
+#print axioms LTrominoTilingsOfYoungDiagrams.sum_parts
+#print axioms LTrominoTilingsOfYoungDiagrams.glue
+#print axioms LTrominoTilingsOfYoungDiagrams.smallTable_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.smallTable_full
+#print axioms LTrominoTilingsOfYoungDiagrams.tab2_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.tab2_pairs
+#print axioms LTrominoTilingsOfYoungDiagrams.tab3_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.tab3_pairs
+#print axioms LTrominoTilingsOfYoungDiagrams.tab4_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.tab4_pairs
+#print axioms LTrominoTilingsOfYoungDiagrams.SmallState.same_eq
+#print axioms LTrominoTilingsOfYoungDiagrams.smallState_m
+#print axioms LTrominoTilingsOfYoungDiagrams.smallState_x
+#print axioms LTrominoTilingsOfYoungDiagrams.testBit_coreLetter
+#print axioms LTrominoTilingsOfYoungDiagrams.coreWord_cols
+#print axioms LTrominoTilingsOfYoungDiagrams.fits_iff
+#print axioms LTrominoTilingsOfYoungDiagrams.small_covered
+#print axioms LTrominoTilingsOfYoungDiagrams.small_tileable
+#print axioms LTrominoTilingsOfYoungDiagrams.armTable5_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.armStates5_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.legTable5_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.legStates5_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.entries5_ok
+#print axioms LTrominoTilingsOfYoungDiagrams.pairs5
+#print axioms LTrominoTilingsOfYoungDiagrams.armTable6_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.armStates6_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.legTable6_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.legStates6_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.entries6_ok
+#print axioms LTrominoTilingsOfYoungDiagrams.pairs6
+#print axioms LTrominoTilingsOfYoungDiagrams.armTable7_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.armStates7_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.legTable7_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.legStates7_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.entries7_ok
+#print axioms LTrominoTilingsOfYoungDiagrams.pairs7
+#print axioms LTrominoTilingsOfYoungDiagrams.armTable8_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.armStates8_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.legTable8_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.legStates8_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.entries8_ok
+#print axioms LTrominoTilingsOfYoungDiagrams.pairs8
+#print axioms LTrominoTilingsOfYoungDiagrams.stripTable_sound
+#print axioms LTrominoTilingsOfYoungDiagrams.stripArms_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.stripStates_closed
+#print axioms LTrominoTilingsOfYoungDiagrams.stripEntries_ok
+#print axioms LTrominoTilingsOfYoungDiagrams.strip_pairs
+#print axioms LTrominoTilingsOfYoungDiagrams.base_cover
+#print axioms LTrominoTilingsOfYoungDiagrams.strip_cover
+#print axioms LTrominoTilingsOfYoungDiagrams.notched_five
+#print axioms LTrominoTilingsOfYoungDiagrams.smallState_flags

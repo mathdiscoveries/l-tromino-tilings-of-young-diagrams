@@ -1,0 +1,69 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "02b0643fe7df07fd7c05416f8c807e58fb29384e30753bdf0b6c128e4d42da64",
+    "lake-manifest.json": "068efe35dd866521c9eebc26af8b9866db3f7c3d02160207303d859fe01cf4ad",
+    "lakefile.toml": "e16207407de7283c1d56f5fd8f828b7e39ba4ae70a8c60759b4d157d97bb263f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "45647c073732e6b93d69bda71ffd9f9a6c234a5429267613bfce0750d5276305",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "LTrominoTilingsOfYoungDiagrams.B0",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "LTrominoTilingsOfYoungDiagrams.B1",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "LTrominoTilingsOfYoungDiagrams.B2",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "LTrominoTilingsOfYoungDiagrams.durfeeSide",
+        "details": [
+          "Nat.findGreatest"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "LTrominoTilingsOfYoungDiagrams.classification": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows), True",
+      "LTrominoTilingsOfYoungDiagrams.exceptional_bound": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows) (_ : LTrominoTilingsOfYoungDiagrams.Exceptional rows), True",
+      "LTrominoTilingsOfYoungDiagrams.five_square": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows) (_ : 5 ≤ LTrominoTilingsOfYoungDiagrams.rowLength rows 4), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "LTrominoTilingsOfYoungDiagrams.classification": "8138e6de2ac47903850986ad595aa2d2c75978656c203548d020f246ac0e6269",
+      "LTrominoTilingsOfYoungDiagrams.exceptional_bound": "513f9271f29af7840e0b6290aee079e069ccceaf504c647787ed8ce938e17acf",
+      "LTrominoTilingsOfYoungDiagrams.five_square": "33b6a760770332257d7ecd67bffba65b70b62759346726b89959fe226f4cb4fe"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "LTrominoTilingsOfYoungDiagrams"
+}

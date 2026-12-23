@@ -1,0 +1,254 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.B0",
+      "type": "LTrominoTilingsOfYoungDiagrams.Triple → Prop",
+      "value": "fun (v : LTrominoTilingsOfYoungDiagrams.Triple) => (v.1 + v.2.1 + v.2.2) % 3 = 0 ∧ v.2.2 % 2 = 1"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.B1",
+      "type": "LTrominoTilingsOfYoungDiagrams.Triple → Prop",
+      "value": "fun (v : LTrominoTilingsOfYoungDiagrams.Triple) => v.1 = v.2.1 + 1 ∧ v.2.1 = v.2.2 ∧ v.2.1 % 2 = 0"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.B2",
+      "type": "LTrominoTilingsOfYoungDiagrams.Triple → Prop",
+      "value": "fun (v : LTrominoTilingsOfYoungDiagrams.Triple) => v.2.2 = 3 ∧ (v.1 + v.2.1) % 3 = 2"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.BoundaryCondition",
+      "type": "List ℕ → Prop",
+      "value": "fun (rows : List ℕ) =>\n  LTrominoTilingsOfYoungDiagrams.rowLength rows 0 ≤ LTrominoTilingsOfYoungDiagrams.rowLength rows 1 + 1 ∧\n    List.count 1 rows ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.Cell",
+      "type": "Type",
+      "value": "ℕ × ℕ"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "LTrominoTilingsOfYoungDiagrams.Corner.nw",
+          "type": "LTrominoTilingsOfYoungDiagrams.Corner"
+        },
+        {
+          "arguments": [],
+          "name": "LTrominoTilingsOfYoungDiagrams.Corner.ne",
+          "type": "LTrominoTilingsOfYoungDiagrams.Corner"
+        },
+        {
+          "arguments": [],
+          "name": "LTrominoTilingsOfYoungDiagrams.Corner.sw",
+          "type": "LTrominoTilingsOfYoungDiagrams.Corner"
+        },
+        {
+          "arguments": [],
+          "name": "LTrominoTilingsOfYoungDiagrams.Corner.se",
+          "type": "LTrominoTilingsOfYoungDiagrams.Corner"
+        }
+      ],
+      "kind": "inductive",
+      "name": "LTrominoTilingsOfYoungDiagrams.Corner",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.Exceptional",
+      "type": "List ℕ → Prop",
+      "value": "fun (rows : List ℕ) =>\n  LTrominoTilingsOfYoungDiagrams.ExceptionalOne rows ∨\n    LTrominoTilingsOfYoungDiagrams.ExceptionalTwo rows ∨ LTrominoTilingsOfYoungDiagrams.ExceptionalThree rows"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
+      "type": "List ℕ → Prop",
+      "value": "fun (rows : List ℕ) =>\n  rows.length = 3 ∧ LTrominoTilingsOfYoungDiagrams.rowLength rows 2 % 2 = 1 ∨\n    LTrominoTilingsOfYoungDiagrams.rowLength rows 0 = 3 ∧ List.count 3 rows % 2 = 1"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.ExceptionalThree",
+      "type": "List ℕ → Prop",
+      "value": "fun (rows : List ℕ) =>\n  ∃ (a : ℕ) (b : ℕ), 1 ≤ a ∧ rows = [2 * a + 3, 2 * a + 2, 2 * a + 2, 4] ++ List.replicate (2 * b) 3 ++ [1]"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.ExceptionalTwo",
+      "type": "List ℕ → Prop",
+      "value": "fun (rows : List ℕ) =>\n  have a :=\n    (LTrominoTilingsOfYoungDiagrams.rowLength rows 0, LTrominoTilingsOfYoungDiagrams.rowLength rows 1,\n      LTrominoTilingsOfYoungDiagrams.rowLength rows 2);\n  have l :=\n    (LTrominoTilingsOfYoungDiagrams.columnHeight rows 1, LTrominoTilingsOfYoungDiagrams.columnHeight rows 2,\n      LTrominoTilingsOfYoungDiagrams.columnHeight rows 3);\n  4 ≤ rows.length ∧\n    4 ≤ a.1 ∧\n      3 ≤ a.2.2 ∧\n        LTrominoTilingsOfYoungDiagrams.rowLength rows 3 ≤ 3 ∧\n          (LTrominoTilingsOfYoungDiagrams.B0 a ∧ LTrominoTilingsOfYoungDiagrams.B0 l ∨\n            LTrominoTilingsOfYoungDiagrams.B1 a ∧ LTrominoTilingsOfYoungDiagrams.B2 l ∨\n              LTrominoTilingsOfYoungDiagrams.B2 a ∧ LTrominoTilingsOfYoungDiagrams.B1 l)"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.IsPartition",
+      "type": "List ℕ → Prop",
+      "value": "fun (rows : List ℕ) => rows ≠ [] ∧ List.Pairwise (fun (x1 x2 : ℕ) => x1 ≥ x2) rows ∧ ∀ n ∈ rows, 0 < n"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.IsTiling",
+      "type": "Finset LTrominoTilingsOfYoungDiagrams.Tile → LTrominoTilingsOfYoungDiagrams.Region → Prop",
+      "value": "fun (tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile) (region : LTrominoTilingsOfYoungDiagrams.Region) =>\n  (∀ t ∈ tiles, ∀ u ∈ tiles, t ≠ u → Disjoint t.cells u.cells) ∧\n    tiles.biUnion LTrominoTilingsOfYoungDiagrams.Tile.cells = region"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.Region",
+      "type": "Type",
+      "value": "Finset LTrominoTilingsOfYoungDiagrams.Cell"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "row",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "col",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "missing",
+              "type": "LTrominoTilingsOfYoungDiagrams.Corner"
+            }
+          ],
+          "name": "LTrominoTilingsOfYoungDiagrams.Tile.mk",
+          "type": "ℕ → ℕ → LTrominoTilingsOfYoungDiagrams.Corner → LTrominoTilingsOfYoungDiagrams.Tile"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "row",
+          "projection": "LTrominoTilingsOfYoungDiagrams.Tile.row",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "col",
+          "projection": "LTrominoTilingsOfYoungDiagrams.Tile.col",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "missing",
+          "projection": "LTrominoTilingsOfYoungDiagrams.Tile.missing",
+          "type": "LTrominoTilingsOfYoungDiagrams.Corner"
+        }
+      ],
+      "kind": "structure",
+      "name": "LTrominoTilingsOfYoungDiagrams.Tile",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.Tile.cells",
+      "type": "LTrominoTilingsOfYoungDiagrams.Tile → LTrominoTilingsOfYoungDiagrams.Region",
+      "value": "fun (t : LTrominoTilingsOfYoungDiagrams.Tile) =>\n  have r := t.row + 1;\n  have c := t.col + 1;\n  match t.missing with\n  | LTrominoTilingsOfYoungDiagrams.Corner.nw => {(r, c + 1), (r + 1, c), (r + 1, c + 1)}\n  | LTrominoTilingsOfYoungDiagrams.Corner.ne => {(r, c), (r + 1, c), (r + 1, c + 1)}\n  | LTrominoTilingsOfYoungDiagrams.Corner.sw => {(r, c), (r, c + 1), (r + 1, c + 1)}\n  | LTrominoTilingsOfYoungDiagrams.Corner.se => {(r, c), (r, c + 1), (r + 1, c)}"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.Tileable",
+      "type": "LTrominoTilingsOfYoungDiagrams.Region → Prop",
+      "value": "fun (region : LTrominoTilingsOfYoungDiagrams.Region) =>\n  ∃ (tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile), LTrominoTilingsOfYoungDiagrams.IsTiling tiles region"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.Triple",
+      "type": "Type",
+      "value": "ℕ × ℕ × ℕ"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.columnHeight",
+      "type": "List ℕ → ℕ → ℕ",
+      "value": "fun (rows : List ℕ) (j : ℕ) => (List.filter (fun (width : ℕ) => decide (j ≤ width)) rows).length"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.diagram",
+      "type": "List ℕ → LTrominoTilingsOfYoungDiagrams.Region",
+      "value": "fun (rows : List ℕ) =>\n  (Finset.range rows.length).biUnion fun (i : ℕ) =>\n    Finset.image (fun (j : ℕ) => (i + 1, j + 1)) (Finset.range (LTrominoTilingsOfYoungDiagrams.rowLength rows i))"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.durfeeSide",
+      "type": "List ℕ → ℕ",
+      "value": "fun (rows : List ℕ) =>\n  Nat.findGreatest (fun (k : ℕ) => ∀ i < k, k ≤ LTrominoTilingsOfYoungDiagrams.rowLength rows i) rows.length"
+    },
+    {
+      "kind": "def",
+      "name": "LTrominoTilingsOfYoungDiagrams.rowLength",
+      "type": "List ℕ → ℕ → ℕ",
+      "value": "fun (rows : List ℕ) (index : ℕ) => rows.getD index 0"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.B0",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.B1",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.B2",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.durfeeSide",
+      "details": [
+        "Nat.findGreatest"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "LTrominoTilingsOfYoungDiagrams.classification",
+      "statement": "∀ (rows : List ℕ), LTrominoTilingsOfYoungDiagrams.IsPartition rows → (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows) ↔ 3 ∣ rows.sum ∧ LTrominoTilingsOfYoungDiagrams.BoundaryCondition rows ∧ ¬LTrominoTilingsOfYoungDiagrams.Exceptional rows)",
+      "statement_sha256": "8138e6de2ac47903850986ad595aa2d2c75978656c203548d020f246ac0e6269"
+    },
+    {
+      "name": "LTrominoTilingsOfYoungDiagrams.exceptional_bound",
+      "statement": "∀ (rows : List ℕ), LTrominoTilingsOfYoungDiagrams.IsPartition rows → LTrominoTilingsOfYoungDiagrams.Exceptional rows → LTrominoTilingsOfYoungDiagrams.durfeeSide rows ≤ 4",
+      "statement_sha256": "513f9271f29af7840e0b6290aee079e069ccceaf504c647787ed8ce938e17acf"
+    },
+    {
+      "name": "LTrominoTilingsOfYoungDiagrams.five_square",
+      "statement": "∀ (rows : List ℕ), LTrominoTilingsOfYoungDiagrams.IsPartition rows → 5 ≤ LTrominoTilingsOfYoungDiagrams.rowLength rows 4 → (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows) ↔ 3 ∣ rows.sum ∧ LTrominoTilingsOfYoungDiagrams.BoundaryCondition rows)",
+      "statement_sha256": "33b6a760770332257d7ecd67bffba65b70b62759346726b89959fe226f4cb4fe"
+    }
+  ]
+}

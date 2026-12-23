@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "a72b6431b0aaa24982682a4e2ad67d36c0cad3fde3d0d290a2d16c38db043b35",
+  "scope": {
+    "axiom_reports": 130,
+    "specification_definitions": 32,
+    "compared_theorems": 3,
+    "supporting": 127,
+    "note": "Verify.lean queries the three compared theorems and 127 supporting results. The comparator separately checks 32 definition entries. The packet presents 21 named definitions. Auxiliary declarations such as HelperTests.cover_one_tile lack standalone #print axioms queries. Coverage counts only C1–C3 in the informal claim ledger."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "The diagram of λ can be tiled by L-trominoes if and only if (a) 3 divides\nn; (b) λ_1 ≤ λ_2 + 1 (with λ_2 = 0 when ℓ = 1) and at most one part of λ equals 1; and (c) λ is\nnot exceptional.",
+      "lean_theorem": "LTrominoTilingsOfYoungDiagrams.classification",
+      "lean_statement_sha256": "8138e6de2ac47903850986ad595aa2d2c75978656c203548d020f246ac0e6269",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LTrominoTilingsOfYoungDiagrams.Sanity.classification_nonvacuous",
+      "justification": "Partitionhood is the sole premise. The iff uses total area, both boundary tests and the negation of the full E1/E2/E3 union. No bound on the number or lengths of parts enters."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "If the diagram of λ contains the 5 × 5 square, that is λ_5 ≥ 5, then\nit can be tiled by L-trominoes if and only if (a) and (b) hold.",
+      "lean_theorem": "LTrominoTilingsOfYoungDiagrams.five_square",
+      "lean_statement_sha256": "33b6a760770332257d7ecd67bffba65b70b62759346726b89959fe226f4cb4fe",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_nonvacuous",
+      "justification": "Index 4 is the fifth row with missing width zero. The only extra premise is width at least 5 there. Both implications use exactly (a) and (b) as the criterion."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "Every exceptional λ has a Durfee square of side at most 4.",
+      "lean_theorem": "LTrominoTilingsOfYoungDiagrams.exceptional_bound",
+      "lean_statement_sha256": "513f9271f29af7840e0b6290aee079e069ccceaf504c647787ed8ce938e17acf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LTrominoTilingsOfYoungDiagrams.Sanity.exceptional_bound_nonvacuous",
+      "justification": "Exceptionality and partitionhood suffice. The bounded maximum is the actual Durfee side, and the bound includes equality. No divisibility, boundary or tiling assumption is present."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.B0",
+      "kind": "modulo_operator",
+      "justification": "On naturals the positive moduli 3 and 2 test divisibility of p+q+r and oddness of r respectively. The E2 frame makes both triples positive."
+    },
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.B1",
+      "kind": "modulo_operator",
+      "justification": "The second entry q has remainder zero modulo 2. The equalities p = q+1 and q = r use no truncated subtraction."
+    },
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.B2",
+      "kind": "modulo_operator",
+      "justification": "The expression groups p+q before taking its natural remainder modulo 3. Remainder 2 and r = 3 are both required."
+    },
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
+      "kind": "modulo_operator",
+      "justification": "Both parity tests use remainder 1 modulo 2. The length-three branch tests the third width. The width-three branch counts every part equal to 3, with no length constraint."
+    },
+    {
+      "declaration": "LTrominoTilingsOfYoungDiagrams.durfeeSide",
+      "kind": "junk_value_api",
+      "justification": "Zero satisfies the prefix test, so Nat.findGreatest always has a candidate. A square needs at least as many rows as its side. Weak decrease makes the prefix test equivalent to λ_k ≥ k for positive k. The upper endpoint is included."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

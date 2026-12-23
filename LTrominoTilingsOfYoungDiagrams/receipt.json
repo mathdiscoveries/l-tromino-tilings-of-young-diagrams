@@ -1,0 +1,2486 @@
+{
+  "status": "PASS",
+  "verify_file": "LTrominoTilingsOfYoungDiagrams/Verify.lean",
+  "declarations_verified": 130,
+  "axioms_stdout_sha256": "7dc36b0541692774351eef62e9af828443e5638c27afc29bf7fa8660fc4ab23d",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "LTrominoTilingsOfYoungDiagrams.B0",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "LTrominoTilingsOfYoungDiagrams.B1",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "LTrominoTilingsOfYoungDiagrams.B2",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 134,
+      "kind": "junk_value_api",
+      "declaration": "LTrominoTilingsOfYoungDiagrams.durfeeSide",
+      "api": "Nat.findGreatest",
+      "snippet": "Nat.findGreatest (fun k => ∀ i < k, k ≤ rowLength rows i) rows.length",
+      "details": [
+        "Nat.findGreatest"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 3,
+    "exact_lean_claims": 3,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 3,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "LTrominoTilingsOfYoungDiagrams.classification": "∀ (rows : List Nat),   LTrominoTilingsOfYoungDiagrams.IsPartition rows →     Iff (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows))       (And (Nat.instDvd.dvd 3 rows.sum)         (And (LTrominoTilingsOfYoungDiagrams.BoundaryCondition rows)           (Not (LTrominoTilingsOfYoungDiagrams.Exceptional rows))))",
+      "LTrominoTilingsOfYoungDiagrams.five_square": "∀ (rows : List Nat),   LTrominoTilingsOfYoungDiagrams.IsPartition rows →     instLENat.le 5 (LTrominoTilingsOfYoungDiagrams.rowLength rows 4) →       Iff (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows))         (And (Nat.instDvd.dvd 3 rows.sum) (LTrominoTilingsOfYoungDiagrams.BoundaryCondition rows))",
+      "LTrominoTilingsOfYoungDiagrams.exceptional_bound": "∀ (rows : List Nat),   LTrominoTilingsOfYoungDiagrams.IsPartition rows →     LTrominoTilingsOfYoungDiagrams.Exceptional rows → instLENat.le (LTrominoTilingsOfYoungDiagrams.durfeeSide rows) 4",
+      "LTrominoTilingsOfYoungDiagrams.exposed_column": "∀ (region : LTrominoTilingsOfYoungDiagrams.Region) (tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile)   (j toward away : Nat),   LTrominoTilingsOfYoungDiagrams.IsTiling tiles region →     LTrominoTilingsOfYoungDiagrams.OppositeNeighbours j toward away →       (∀ (r : Nat),           Iff (SetLike.instMembership.mem region { fst := r, snd := j }) (And (instLENat.le 1 r) (instLENat.le r 3))) →         Not (SetLike.instMembership.mem region { fst := 4, snd := toward }) →           (∀ (t : LTrominoTilingsOfYoungDiagrams.Tile),               SetLike.instMembership.mem tiles t →                 LTrominoTilingsOfYoungDiagrams.MeetsColumn t j →                   Not (LTrominoTilingsOfYoungDiagrams.MeetsColumn t away)) →             ∀ (r : Nat),               instLENat.le 1 r → instLENat.le r 3 → SetLike.instMembership.mem region { fst := r, snd := toward }",
+      "LTrominoTilingsOfYoungDiagrams.exposed_column_pair": "∀ (region : LTrominoTilingsOfYoungDiagrams.Region) (tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile)   (j toward away : Nat),   LTrominoTilingsOfYoungDiagrams.IsTiling tiles region →     LTrominoTilingsOfYoungDiagrams.OppositeNeighbours j toward away →       (∀ (r : Nat),           Iff (SetLike.instMembership.mem region { fst := r, snd := j }) (And (instLENat.le 1 r) (instLENat.le r 3))) →         Not (SetLike.instMembership.mem region { fst := 4, snd := toward }) →           (∀ (t : LTrominoTilingsOfYoungDiagrams.Tile),               SetLike.instMembership.mem tiles t →                 LTrominoTilingsOfYoungDiagrams.MeetsColumn t j →                   Not (LTrominoTilingsOfYoungDiagrams.MeetsColumn t away)) →             Exists fun t =>               And (SetLike.instMembership.mem tiles t)                 (Exists fun u =>                   And (SetLike.instMembership.mem tiles u)                     (And (Ne t u)                       (And                         (Eq (Finset.instUnion.union t.cells u.cells)                           ((Finset.instInsert.insert 1                                 (Finset.instInsert.insert 2 (Finset.instSingleton.singleton 3))).product                             (Finset.instInsert.insert j (Finset.instSingleton.singleton toward))))                         (∀ (v : LTrominoTilingsOfYoungDiagrams.Tile),                           SetLike.instMembership.mem tiles v →                             Iff (LTrominoTilingsOfYoungDiagrams.MeetsColumn v j) (Or (Eq v t) (Eq v u))))))",
+      "LTrominoTilingsOfYoungDiagrams.exposed_column_closes_far_edge": "∀ (region : LTrominoTilingsOfYoungDiagrams.Region) (tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile)   (j toward away outside : Nat),   LTrominoTilingsOfYoungDiagrams.IsTiling tiles region →     LTrominoTilingsOfYoungDiagrams.OppositeNeighbours j toward away →       (∀ (r : Nat),           Iff (SetLike.instMembership.mem region { fst := r, snd := j }) (And (instLENat.le 1 r) (instLENat.le r 3))) →         (∀ (r : Nat),             SetLike.instMembership.mem region { fst := r, snd := toward } → And (instLENat.le 1 r) (instLENat.le r 3)) →           (∀ (t : LTrominoTilingsOfYoungDiagrams.Tile),               SetLike.instMembership.mem tiles t →                 LTrominoTilingsOfYoungDiagrams.MeetsColumn t j →                   Not (LTrominoTilingsOfYoungDiagrams.MeetsColumn t away)) →             Ne outside j →               Ne outside toward →                 ∀ (t : LTrominoTilingsOfYoungDiagrams.Tile),                   SetLike.instMembership.mem tiles t →                     LTrominoTilingsOfYoungDiagrams.MeetsColumn t toward →                       Not (LTrominoTilingsOfYoungDiagrams.MeetsColumn t outside)",
+      "LTrominoTilingsOfYoungDiagrams.odd_strip_forces_third_cell": "∀ {region : LTrominoTilingsOfYoungDiagrams.Region} {tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile},   LTrominoTilingsOfYoungDiagrams.IsTiling tiles region →     (∀ (r c : Nat),         SetLike.instMembership.mem region { fst := r, snd := c } → And (instLENat.le 1 r) (instLENat.le r 3)) →       (∀ (r : Nat), Not (SetLike.instMembership.mem region { fst := r, snd := 0 })) →         ∀ (k : Nat),           (∀ (j : Nat),               instLENat.le 1 j →                 instLENat.le j (instHAdd.hAdd (instHMul.hMul 2 k) 1) →                   ∀ (r : Nat),                     instLENat.le 1 r → instLENat.le r 3 → SetLike.instMembership.mem region { fst := r, snd := j }) →             SetLike.instMembership.mem region { fst := 3, snd := instHAdd.hAdd (instHMul.hMul 2 k) 2 }",
+      "LTrominoTilingsOfYoungDiagrams.transpose_tiling": "∀ {tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile} {region : LTrominoTilingsOfYoungDiagrams.Region},   LTrominoTilingsOfYoungDiagrams.IsTiling tiles region →     LTrominoTilingsOfYoungDiagrams.IsTiling (Finset.image LTrominoTilingsOfYoungDiagrams.Tile.transpose tiles)       (Finset.image Prod.swap region)",
+      "LTrominoTilingsOfYoungDiagrams.three_rows_odd_untileable": "∀ (a b c : Nat),   instLENat.le b a →     instLENat.le c b →       Eq (instHMod.hMod c 2) 1 →         Not           (LTrominoTilingsOfYoungDiagrams.Tileable             (LTrominoTilingsOfYoungDiagrams.diagram (List.cons a (List.cons b (List.cons c List.nil)))))",
+      "LTrominoTilingsOfYoungDiagrams.exceptional_one_untileable": "∀ (rows : List Nat),   LTrominoTilingsOfYoungDiagrams.IsPartition rows →     LTrominoTilingsOfYoungDiagrams.ExceptionalOne rows →       Not (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows))",
+      "LTrominoTilingsOfYoungDiagrams.diagram_card": "∀ (rows : List Nat), Eq (Finset.card (LTrominoTilingsOfYoungDiagrams.diagram rows)) rows.sum",
+      "LTrominoTilingsOfYoungDiagrams.IsTiling.area": "∀ {tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile} {region : LTrominoTilingsOfYoungDiagrams.Region},   LTrominoTilingsOfYoungDiagrams.IsTiling tiles region → Eq (Finset.card region) (instHMul.hMul 3 tiles.card)",
+      "LTrominoTilingsOfYoungDiagrams.necessary_conditions": "∀ (rows : List Nat),   LTrominoTilingsOfYoungDiagrams.IsPartition rows →     LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows) →       And (Nat.instDvd.dvd 3 rows.sum) (LTrominoTilingsOfYoungDiagrams.BoundaryCondition rows)",
+      "LTrominoTilingsOfYoungDiagrams.hook_classification": "∀ (rows : List Nat),   LTrominoTilingsOfYoungDiagrams.IsPartition rows →     instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows 1) 1 →       And         (Iff (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows))           (Eq rows (List.cons 2 (List.cons 1 List.nil))))         (Iff           (And (Nat.instDvd.dvd 3 rows.sum)             (And (LTrominoTilingsOfYoungDiagrams.BoundaryCondition rows)               (Not (LTrominoTilingsOfYoungDiagrams.Exceptional rows))))           (Eq rows (List.cons 2 (List.cons 1 List.nil))))",
+      "LTrominoTilingsOfYoungDiagrams.exceptional_fifth_row": "∀ (rows : List Nat),   LTrominoTilingsOfYoungDiagrams.IsPartition rows →     LTrominoTilingsOfYoungDiagrams.Exceptional rows → instLTNat.lt (LTrominoTilingsOfYoungDiagrams.rowLength rows 4) 5",
+      "LTrominoTilingsOfYoungDiagrams.five_le_durfeeSide_iff": "∀ (rows : List Nat),   LTrominoTilingsOfYoungDiagrams.IsPartition rows →     Iff (instLENat.le 5 (LTrominoTilingsOfYoungDiagrams.durfeeSide rows))       (instLENat.le 5 (LTrominoTilingsOfYoungDiagrams.rowLength rows 4))",
+      "LTrominoTilingsOfYoungDiagrams.Tile.card_cells": "∀ (t : LTrominoTilingsOfYoungDiagrams.Tile), Eq (Finset.card t.cells) 3",
+      "LTrominoTilingsOfYoungDiagrams.IsTiling.next_row_at_top": "∀ {tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile} {region : LTrominoTilingsOfYoungDiagrams.Region},   LTrominoTilingsOfYoungDiagrams.IsTiling tiles region →     ∀ {j : Nat},       SetLike.instMembership.mem region { fst := 1, snd := j } →         Exists fun c =>           And (SetLike.instMembership.mem region { fst := 2, snd := c }) (instLENat.le j (instHAdd.hAdd c 1))",
+      "LTrominoTilingsOfYoungDiagrams.single_three_untileable": "Not (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram (List.cons 3 List.nil)))",
+      "LTrominoTilingsOfYoungDiagrams.mem_diagram_iff": "∀ (rows : List Nat) (r j : Nat),   Iff (SetLike.instMembership.mem (LTrominoTilingsOfYoungDiagrams.diagram rows) { fst := r, snd := j })     (Exists fun i =>       Exists fun hi =>         And (Eq r (instHAdd.hAdd i 1))           (And (instLENat.le 1 j) (instLENat.le j (List.instGetElemNatLtLength.getElem rows i hi))))",
+      "LTrominoTilingsOfYoungDiagrams.mem_transpose_region": "∀ (s : LTrominoTilingsOfYoungDiagrams.Region) (p : LTrominoTilingsOfYoungDiagrams.Cell),   Iff (SetLike.instMembership.mem (Finset.image Prod.swap s) p) (SetLike.instMembership.mem s (Prod.swap p))",
+      "LTrominoTilingsOfYoungDiagrams.mem_transpose_tile": "∀ (t : LTrominoTilingsOfYoungDiagrams.Tile) (p : LTrominoTilingsOfYoungDiagrams.Cell),   Iff (SetLike.instMembership.mem t.transpose.cells p) (SetLike.instMembership.mem t.cells (Prod.swap p))",
+      "LTrominoTilingsOfYoungDiagrams.has_nw": "∀ (r c i j : Nat),   Iff ({ row := r, col := c, missing := LTrominoTilingsOfYoungDiagrams.Corner.nw }.has i j)     (Or (And (Eq i r) (Eq j (instHAdd.hAdd c 1)))       (Or (And (Eq i (instHAdd.hAdd r 1)) (Eq j c)) (And (Eq i (instHAdd.hAdd r 1)) (Eq j (instHAdd.hAdd c 1)))))",
+      "LTrominoTilingsOfYoungDiagrams.has_ne": "∀ (r c i j : Nat),   Iff ({ row := r, col := c, missing := LTrominoTilingsOfYoungDiagrams.Corner.ne }.has i j)     (Or (And (Eq i r) (Eq j c))       (Or (And (Eq i (instHAdd.hAdd r 1)) (Eq j c)) (And (Eq i (instHAdd.hAdd r 1)) (Eq j (instHAdd.hAdd c 1)))))",
+      "LTrominoTilingsOfYoungDiagrams.has_sw": "∀ (r c i j : Nat),   Iff ({ row := r, col := c, missing := LTrominoTilingsOfYoungDiagrams.Corner.sw }.has i j)     (Or (And (Eq i r) (Eq j c))       (Or (And (Eq i r) (Eq j (instHAdd.hAdd c 1))) (And (Eq i (instHAdd.hAdd r 1)) (Eq j (instHAdd.hAdd c 1)))))",
+      "LTrominoTilingsOfYoungDiagrams.has_se": "∀ (r c i j : Nat),   Iff ({ row := r, col := c, missing := LTrominoTilingsOfYoungDiagrams.Corner.se }.has i j)     (Or (And (Eq i r) (Eq j c))       (Or (And (Eq i r) (Eq j (instHAdd.hAdd c 1))) (And (Eq i (instHAdd.hAdd r 1)) (Eq j c))))",
+      "LTrominoTilingsOfYoungDiagrams.Tile.has_bounds": "∀ {t : LTrominoTilingsOfYoungDiagrams.Tile} {i j : Nat},   t.has i j → And (Or (Eq i t.row) (Eq i (instHAdd.hAdd t.row 1))) (Or (Eq j t.col) (Eq j (instHAdd.hAdd t.col 1)))",
+      "LTrominoTilingsOfYoungDiagrams.Tile.has_row": "∀ (t : LTrominoTilingsOfYoungDiagrams.Tile), Exists fun j => t.has t.row j",
+      "LTrominoTilingsOfYoungDiagrams.Tile.has_next_row": "∀ (t : LTrominoTilingsOfYoungDiagrams.Tile), Exists fun j => t.has (instHAdd.hAdd t.row 1) j",
+      "LTrominoTilingsOfYoungDiagrams.Tile.has_col": "∀ (t : LTrominoTilingsOfYoungDiagrams.Tile), Exists fun i => t.has i t.col",
+      "LTrominoTilingsOfYoungDiagrams.Tile.has_next_col": "∀ (t : LTrominoTilingsOfYoungDiagrams.Tile), Exists fun i => t.has i (instHAdd.hAdd t.col 1)",
+      "LTrominoTilingsOfYoungDiagrams.same_box_meet": "∀ (t u : LTrominoTilingsOfYoungDiagrams.Tile),   Eq t.row u.row → Eq t.col u.col → Exists fun i => Exists fun j => And (t.has i j) (u.has i j)",
+      "LTrominoTilingsOfYoungDiagrams.CoveredBy.mono": "∀ {K L : LTrominoTilingsOfYoungDiagrams.Tile → Prop} {S : Nat → Nat → Prop},   LTrominoTilingsOfYoungDiagrams.CoveredBy K S →     (∀ (t : LTrominoTilingsOfYoungDiagrams.Tile), K t → L t) → LTrominoTilingsOfYoungDiagrams.CoveredBy L S",
+      "LTrominoTilingsOfYoungDiagrams.CoveredBy.congr": "∀ {K : LTrominoTilingsOfYoungDiagrams.Tile → Prop} {S R : Nat → Nat → Prop},   LTrominoTilingsOfYoungDiagrams.CoveredBy K S →     (∀ (i j : Nat), Iff (R i j) (S i j)) → LTrominoTilingsOfYoungDiagrams.CoveredBy K R",
+      "LTrominoTilingsOfYoungDiagrams.coveredBy_empty": "∀ (K : LTrominoTilingsOfYoungDiagrams.Tile → Prop) {S : Nat → Nat → Prop},   (∀ (i j : Nat), Not (S i j)) → LTrominoTilingsOfYoungDiagrams.CoveredBy K S",
+      "LTrominoTilingsOfYoungDiagrams.coveredBy_single": "∀ {K : LTrominoTilingsOfYoungDiagrams.Tile → Prop} (t : LTrominoTilingsOfYoungDiagrams.Tile),   K t → LTrominoTilingsOfYoungDiagrams.CoveredBy K t.has",
+      "LTrominoTilingsOfYoungDiagrams.CoveredBy.union": "∀ {K : LTrominoTilingsOfYoungDiagrams.Tile → Prop} {S R U : Nat → Nat → Prop},   LTrominoTilingsOfYoungDiagrams.CoveredBy K S →     LTrominoTilingsOfYoungDiagrams.CoveredBy K R →       (∀ (i j : Nat), S i j → Not (R i j)) →         (∀ (i j : Nat), Iff (U i j) (Or (S i j) (R i j))) → LTrominoTilingsOfYoungDiagrams.CoveredBy K U",
+      "LTrominoTilingsOfYoungDiagrams.CoveredBy.split": "∀ {K : LTrominoTilingsOfYoungDiagrams.Tile → Prop} {S : Nat → Nat → Prop},   LTrominoTilingsOfYoungDiagrams.CoveredBy K S →     ∀ (Q : LTrominoTilingsOfYoungDiagrams.Tile → Prop),       Exists fun A =>         Exists fun B =>           And (LTrominoTilingsOfYoungDiagrams.CoveredBy (fun t => And (K t) (Q t)) A)             (And (LTrominoTilingsOfYoungDiagrams.CoveredBy (fun t => And (K t) (Not (Q t))) B)               (And (∀ (i j : Nat), A i j → Not (B i j)) (∀ (i j : Nat), Iff (S i j) (Or (A i j) (B i j)))))",
+      "LTrominoTilingsOfYoungDiagrams.CoveredBy.pick": "∀ {K : LTrominoTilingsOfYoungDiagrams.Tile → Prop} {S : Nat → Nat → Prop},   LTrominoTilingsOfYoungDiagrams.CoveredBy K S →     ∀ {i j : Nat},       S i j →         Exists fun t =>           And (K t)             (And (t.has i j)               (And (∀ (a b : Nat), t.has a b → S a b)                 (LTrominoTilingsOfYoungDiagrams.CoveredBy K fun a b => And (S a b) (Not (t.has a b)))))",
+      "LTrominoTilingsOfYoungDiagrams.CoveredBy.restrict": "∀ {K L : LTrominoTilingsOfYoungDiagrams.Tile → Prop} {S : Nat → Nat → Prop},   LTrominoTilingsOfYoungDiagrams.CoveredBy K S →     (∀ (t : LTrominoTilingsOfYoungDiagrams.Tile), K t → (∀ (i j : Nat), t.has i j → S i j) → L t) →       LTrominoTilingsOfYoungDiagrams.CoveredBy L S",
+      "LTrominoTilingsOfYoungDiagrams.cover_step": "∀ (n a b : Nat),   Iff (Eq (LTrominoTilingsOfYoungDiagrams.cover (instHAdd.hAdd n 1) a b) Bool.true)     (Or       (And (Eq (instHMod.hMod a 2) 0)         (And (Eq (instHMod.hMod b 2) 0)           (Eq (LTrominoTilingsOfYoungDiagrams.cover n (instHDiv.hDiv a 2) (instHDiv.hDiv b 2)) Bool.true)))       (Or         (And (Eq (instHMod.hMod a 2) 0)           (And (Eq (instHMod.hMod b 2) 1)             (And (Eq (instHMod.hMod (instHDiv.hDiv a 2) 2) 1)               (And (Eq (instHMod.hMod (instHDiv.hDiv b 2) 2) 1)                 (Eq                   (LTrominoTilingsOfYoungDiagrams.cover n (instHSub.hSub (instHDiv.hDiv a 2) 1)                     (instHSub.hSub (instHDiv.hDiv b 2) 1))                   Bool.true)))))         (Or           (And (Eq (instHMod.hMod a 2) 1)             (And (Eq (instHMod.hMod b 2) 0)               (And (Eq (instHMod.hMod (instHDiv.hDiv a 2) 2) 1)                 (And (Eq (instHMod.hMod (instHDiv.hDiv b 2) 2) 1)                   (Eq                     (LTrominoTilingsOfYoungDiagrams.cover n (instHSub.hSub (instHDiv.hDiv a 2) 1)                       (instHSub.hSub (instHDiv.hDiv b 2) 1))                     Bool.true)))))           (Or             (And (Eq (instHMod.hMod a 2) 1)               (And (Eq (instHMod.hMod b 2) 1)                 (And (Eq (instHMod.hMod (instHDiv.hDiv a 2) 2) 1)                   (Eq (LTrominoTilingsOfYoungDiagrams.cover n (instHSub.hSub (instHDiv.hDiv a 2) 1) (instHDiv.hDiv b 2))                     Bool.true))))             (And (Eq (instHMod.hMod a 2) 1)               (And (Eq (instHMod.hMod b 2) 1)                 (And (Eq (instHMod.hMod (instHDiv.hDiv b 2) 2) 1)                   (Eq (LTrominoTilingsOfYoungDiagrams.cover n (instHDiv.hDiv a 2) (instHSub.hSub (instHDiv.hDiv b 2) 1))                     Bool.true))))))))",
+      "LTrominoTilingsOfYoungDiagrams.cover_sound": "∀ (n a b r c : Nat),   Eq (LTrominoTilingsOfYoungDiagrams.cover n a b) Bool.true →     LTrominoTilingsOfYoungDiagrams.Covered (LTrominoTilingsOfYoungDiagrams.Pair r c a b)",
+      "LTrominoTilingsOfYoungDiagrams.cover_complete": "∀ (n a b r c : Nat),   instLTNat.lt a (instHPow.hPow 2 n) →     instLTNat.lt b (instHPow.hPow 2 n) →       LTrominoTilingsOfYoungDiagrams.CoveredBy (fun t => And (Eq t.col c) (instLENat.le r t.row))           (LTrominoTilingsOfYoungDiagrams.Pair r c a b) →         Eq (LTrominoTilingsOfYoungDiagrams.cover n a b) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.cols_cons": "∀ (c m : Nat) (ms : List Nat) (i j : Nat),   Iff (LTrominoTilingsOfYoungDiagrams.Cols c (List.cons m ms) i j)     (Or (And (Eq j c) (Eq (m.testBit i) Bool.true)) (LTrominoTilingsOfYoungDiagrams.Cols (instHAdd.hAdd c 1) ms i j))",
+      "LTrominoTilingsOfYoungDiagrams.cols_nil": "∀ (c i j : Nat), Not (LTrominoTilingsOfYoungDiagrams.Cols c List.nil i j)",
+      "LTrominoTilingsOfYoungDiagrams.cols_map_range": "∀ (c N : Nat) (f : Nat → Nat) (i j : Nat),   Iff (LTrominoTilingsOfYoungDiagrams.Cols c (List.map f (List.range N)) i j)     (And (instLENat.le c j)       (And (instLTNat.lt j (instHAdd.hAdd c N)) (Eq ((f (instHSub.hSub j c)).testBit i) Bool.true)))",
+      "LTrominoTilingsOfYoungDiagrams.cols_append": "∀ (c : Nat) (l ms : List Nat) (i j : Nat),   Iff (LTrominoTilingsOfYoungDiagrams.Cols c (instHAppendOfAppend.hAppend l ms) i j)     (Or (LTrominoTilingsOfYoungDiagrams.Cols c l i j)       (LTrominoTilingsOfYoungDiagrams.Cols (instHAdd.hAdd c l.length) ms i j))",
+      "LTrominoTilingsOfYoungDiagrams.exists_submask": "∀ (Q : Nat → Prop) (b : Nat),   Exists fun p => ∀ (i : Nat), Iff (Eq (p.testBit i) Bool.true) (And (Eq (b.testBit i) Bool.true) (Q i))",
+      "LTrominoTilingsOfYoungDiagrams.submask_iff": "∀ (p b : Nat),   Iff (Eq (instHAndOfAndOp.hAnd p b) p) (∀ (i : Nat), Eq (p.testBit i) Bool.true → Eq (b.testBit i) Bool.true)",
+      "LTrominoTilingsOfYoungDiagrams.testBit_diff": "∀ (p b : Nat),   Eq (instHAndOfAndOp.hAnd p b) p →     ∀ (i : Nat),       Iff (Eq ((instHXorOfXorOp.hXor b p).testBit i) Bool.true)         (And (Eq (b.testBit i) Bool.true) (Not (Eq (p.testBit i) Bool.true)))",
+      "LTrominoTilingsOfYoungDiagrams.sweep_sound": "∀ {n a b p c : Nat} {ms : List Nat},   Eq (instHAndOfAndOp.hAnd p b) p →     Eq (LTrominoTilingsOfYoungDiagrams.cover n a (instHXorOfXorOp.hXor b p)) Bool.true →       LTrominoTilingsOfYoungDiagrams.Covered           (LTrominoTilingsOfYoungDiagrams.Cols (instHAdd.hAdd c 1) (List.cons p ms)) →         LTrominoTilingsOfYoungDiagrams.Covered (LTrominoTilingsOfYoungDiagrams.Cols c (List.cons a (List.cons b ms)))",
+      "LTrominoTilingsOfYoungDiagrams.sweep_complete": "∀ {n a b c : Nat} {ms : List Nat},   instLTNat.lt a (instHPow.hPow 2 n) →     instLTNat.lt b (instHPow.hPow 2 n) →       LTrominoTilingsOfYoungDiagrams.Covered (LTrominoTilingsOfYoungDiagrams.Cols c (List.cons a (List.cons b ms))) →         Exists fun p =>           And (Eq (instHAndOfAndOp.hAnd p b) p)             (And (Eq (LTrominoTilingsOfYoungDiagrams.cover n a (instHXorOfXorOp.hXor b p)) Bool.true)               (LTrominoTilingsOfYoungDiagrams.Covered                 (LTrominoTilingsOfYoungDiagrams.Cols (instHAdd.hAdd c 1) (List.cons p ms))))",
+      "LTrominoTilingsOfYoungDiagrams.single_column": "∀ {a c : Nat},   LTrominoTilingsOfYoungDiagrams.Covered (LTrominoTilingsOfYoungDiagrams.Cols c (List.cons a List.nil)) → Eq a 0",
+      "LTrominoTilingsOfYoungDiagrams.testBit_full": "∀ (h i : Nat), Iff (Eq ((LTrominoTilingsOfYoungDiagrams.full h).testBit i) Bool.true) (instLTNat.lt i h)",
+      "LTrominoTilingsOfYoungDiagrams.full_lt": "∀ (h n : Nat), instLENat.le h n → instLTNat.lt (LTrominoTilingsOfYoungDiagrams.full h) (instHPow.hPow 2 n)",
+      "LTrominoTilingsOfYoungDiagrams.has_transpose": "∀ (t : LTrominoTilingsOfYoungDiagrams.Tile) (i j : Nat), Iff (t.transpose.has i j) (t.has j i)",
+      "LTrominoTilingsOfYoungDiagrams.Covered.transpose": "∀ {S : Nat → Nat → Prop},   LTrominoTilingsOfYoungDiagrams.Covered S → LTrominoTilingsOfYoungDiagrams.Covered fun i j => S j i",
+      "LTrominoTilingsOfYoungDiagrams.Covered.lower": "∀ {S : Nat → Nat → Prop},   LTrominoTilingsOfYoungDiagrams.Covered S →     ∀ (k : Nat), LTrominoTilingsOfYoungDiagrams.Covered fun i j => And (instLENat.le k i) (S (instHSub.hSub i k) j)",
+      "LTrominoTilingsOfYoungDiagrams.tileable_iff": "∀ (rows : List Nat),   Iff (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows))     (LTrominoTilingsOfYoungDiagrams.Covered fun i j => instLTNat.lt j (LTrominoTilingsOfYoungDiagrams.rowLength rows i))",
+      "LTrominoTilingsOfYoungDiagrams.Word.tail": "∀ {C h : Nat} {hs : List Nat},   LTrominoTilingsOfYoungDiagrams.Word C (List.cons h hs) → LTrominoTilingsOfYoungDiagrams.Word C hs",
+      "LTrominoTilingsOfYoungDiagrams.Word.head": "∀ {C h : Nat} {hs : List Nat},   LTrominoTilingsOfYoungDiagrams.Word C (List.cons h hs) →     And (instLENat.le 1 h)       (And (instLENat.le h C) (And (instLENat.le (hs.headD 0) h) (Not (And (Eq h 1) (Eq (hs.headD 0) 1)))))",
+      "LTrominoTilingsOfYoungDiagrams.word_state": "∀ {σ : Type} {C : Nat} {next : Nat → σ → σ} {same : σ → σ → Bool} {tab : List (List σ)},   (∀ (s t : σ), Eq (same s t) Bool.true → Eq s t) →     Eq (LTrominoTilingsOfYoungDiagrams.closed C next same tab) Bool.true →       ∀ (start : σ),         List.instMembership.mem (tab.getD 0 List.nil) start →           ∀ (hs : List Nat),             LTrominoTilingsOfYoungDiagrams.Word C hs →               And (List.instMembership.mem (tab.getD (hs.headD 0) List.nil) (List.foldr next start hs))                 (instLENat.le (hs.headD 0) C)",
+      "LTrominoTilingsOfYoungDiagrams.testBit_step": "∀ (T : LTrominoTilingsOfYoungDiagrams.Table) (h m a : Nat),   Iff (Eq ((LTrominoTilingsOfYoungDiagrams.step T h m).testBit a) Bool.true)     (Exists fun e =>       And (List.instMembership.mem (List.getD T h List.nil) e)         (And (Eq (m.testBit e.fst) Bool.true) (Eq (e.snd.testBit a) Bool.true)))",
+      "LTrominoTilingsOfYoungDiagrams.tableSound_entry": "∀ {n : Nat} {T : LTrominoTilingsOfYoungDiagrams.Table},   Eq (LTrominoTilingsOfYoungDiagrams.tableSound n T) Bool.true →     ∀ {h a : Nat} {e : Prod Nat Nat},       List.instMembership.mem (List.getD T h List.nil) e →         Eq (e.snd.testBit a) Bool.true →           And (Eq (instHAndOfAndOp.hAnd e.fst (LTrominoTilingsOfYoungDiagrams.full h)) e.fst)             (Eq               (LTrominoTilingsOfYoungDiagrams.cover n a                 (instHXorOfXorOp.hXor (LTrominoTilingsOfYoungDiagrams.full h) e.fst))               Bool.true)",
+      "LTrominoTilingsOfYoungDiagrams.covered_empty_column": "∀ (c : Nat), LTrominoTilingsOfYoungDiagrams.Covered (LTrominoTilingsOfYoungDiagrams.Cols c (List.cons 0 List.nil))",
+      "LTrominoTilingsOfYoungDiagrams.bites_sound": "∀ {n : Nat} {T : LTrominoTilingsOfYoungDiagrams.Table},   Eq (LTrominoTilingsOfYoungDiagrams.tableSound n T) Bool.true →     ∀ (hs : List Nat) (a : Nat),       Eq ((LTrominoTilingsOfYoungDiagrams.bites T hs).testBit a) Bool.true →         ∀ (c : Nat),           LTrominoTilingsOfYoungDiagrams.Covered             (LTrominoTilingsOfYoungDiagrams.Cols c (List.cons a (List.map LTrominoTilingsOfYoungDiagrams.full hs)))",
+      "LTrominoTilingsOfYoungDiagrams.bites_exact": "∀ {n C : Nat} {T : LTrominoTilingsOfYoungDiagrams.Table},   Eq (LTrominoTilingsOfYoungDiagrams.tableSound n T) Bool.true →     Eq (LTrominoTilingsOfYoungDiagrams.tableFull n C T) Bool.true →       instLENat.le C n →         ∀ (hs : List Nat),           (∀ (h : Nat), List.instMembership.mem hs h → instLENat.le h C) →             ∀ (a c : Nat),               instLTNat.lt a (instHPow.hPow 2 n) →                 Iff (Eq ((LTrominoTilingsOfYoungDiagrams.bites T hs).testBit a) Bool.true)                   (LTrominoTilingsOfYoungDiagrams.Covered                     (LTrominoTilingsOfYoungDiagrams.Cols c                       (List.cons a (List.map LTrominoTilingsOfYoungDiagrams.full hs))))",
+      "LTrominoTilingsOfYoungDiagrams.chain_sound": "∀ {n p : Nat} {ms : List Nat},   (∀ (c : Nat), LTrominoTilingsOfYoungDiagrams.Covered (LTrominoTilingsOfYoungDiagrams.Cols c (List.cons p ms))) →     ∀ (bs : List Nat) (a : Nat) (xs : List Nat),       Eq (LTrominoTilingsOfYoungDiagrams.chain n a bs xs p) Bool.true →         ∀ (c : Nat),           LTrominoTilingsOfYoungDiagrams.Covered             (LTrominoTilingsOfYoungDiagrams.Cols c (List.cons a (instHAppendOfAppend.hAppend bs ms)))",
+      "LTrominoTilingsOfYoungDiagrams.rowLength_cons_succ": "∀ (x : Nat) (rows : List Nat) (i : Nat),   Eq (LTrominoTilingsOfYoungDiagrams.rowLength (List.cons x rows) (instHAdd.hAdd i 1))     (LTrominoTilingsOfYoungDiagrams.rowLength rows i)",
+      "LTrominoTilingsOfYoungDiagrams.rowLength_drop": "∀ (rows : List Nat) (a i : Nat),   Eq (LTrominoTilingsOfYoungDiagrams.rowLength (List.drop a rows) i)     (LTrominoTilingsOfYoungDiagrams.rowLength rows (instHAdd.hAdd a i))",
+      "LTrominoTilingsOfYoungDiagrams.rowLength_mem": "∀ {rows : List Nat} {i : Nat},   instLTNat.lt 0 (LTrominoTilingsOfYoungDiagrams.rowLength rows i) →     And (instLTNat.lt i rows.length) (List.instMembership.mem rows (LTrominoTilingsOfYoungDiagrams.rowLength rows i))",
+      "LTrominoTilingsOfYoungDiagrams.rowLength_anti": "∀ {rows : List Nat},   List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →     ∀ {i k : Nat},       instLENat.le i k →         instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows k) (LTrominoTilingsOfYoungDiagrams.rowLength rows i)",
+      "LTrominoTilingsOfYoungDiagrams.lt_columnHeight": "∀ {rows : List Nat},   List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →     ∀ (i j : Nat),       Iff (instLTNat.lt i (LTrominoTilingsOfYoungDiagrams.columnHeight rows (instHAdd.hAdd j 1)))         (instLTNat.lt j (LTrominoTilingsOfYoungDiagrams.rowLength rows i))",
+      "LTrominoTilingsOfYoungDiagrams.arm_cols": "∀ {rows : List Nat},   List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →     ∀ (b i j : Nat),       Iff         (LTrominoTilingsOfYoungDiagrams.Cols b           (List.map LTrominoTilingsOfYoungDiagrams.full (LTrominoTilingsOfYoungDiagrams.arm rows b)) i j)         (And (instLENat.le b j) (instLTNat.lt j (LTrominoTilingsOfYoungDiagrams.rowLength rows i)))",
+      "LTrominoTilingsOfYoungDiagrams.leg_cols": "∀ (rows : List Nat) (a i j : Nat),   Iff (LTrominoTilingsOfYoungDiagrams.Cols a (List.map LTrominoTilingsOfYoungDiagrams.full (List.drop a rows)) j i)     (And (instLENat.le a i) (instLTNat.lt j (LTrominoTilingsOfYoungDiagrams.rowLength rows i)))",
+      "LTrominoTilingsOfYoungDiagrams.arm_word": "∀ {rows : List Nat},   List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →     ∀ {a b : Nat},       instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows a) b →         instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows 0)             (instHAdd.hAdd (LTrominoTilingsOfYoungDiagrams.rowLength rows 1) 1) →           LTrominoTilingsOfYoungDiagrams.Word a (LTrominoTilingsOfYoungDiagrams.arm rows b)",
+      "LTrominoTilingsOfYoungDiagrams.leg_word": "∀ {rows : List Nat},   List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →     (∀ (n : Nat), List.instMembership.mem rows n → instLTNat.lt 0 n) →       instLENat.le (List.count 1 rows) 1 →         ∀ {a b : Nat},           instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows a) b →             LTrominoTilingsOfYoungDiagrams.Word b (List.drop a rows)",
+      "LTrominoTilingsOfYoungDiagrams.arm_countP": "∀ {rows : List Nat},   List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →     ∀ {b i : Nat},       instLENat.le b (LTrominoTilingsOfYoungDiagrams.rowLength rows i) →         Eq           (instHAdd.hAdd b             (List.countP (fun h => (i.decLt h).decide (instLTNat.lt i h)) (LTrominoTilingsOfYoungDiagrams.arm rows b)))           (LTrominoTilingsOfYoungDiagrams.rowLength rows i)",
+      "LTrominoTilingsOfYoungDiagrams.sum_letters": "∀ {a : Nat} (hs : List Nat),   (∀ (h : Nat), List.instMembership.mem hs h → instLENat.le h a) →     Eq hs.sum ((Finset.range a).sum fun i => List.countP (fun h => (i.decLt h).decide (instLTNat.lt i h)) hs)",
+      "LTrominoTilingsOfYoungDiagrams.sum_parts": "∀ {rows : List Nat},   List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →     ∀ {a b : Nat},       (∀ (i : Nat), instLTNat.lt i a → instLENat.le b (LTrominoTilingsOfYoungDiagrams.rowLength rows i)) →         instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows a) b →           instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows 0)               (instHAdd.hAdd (LTrominoTilingsOfYoungDiagrams.rowLength rows 1) 1) →             Eq rows.sum               (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul a b) (LTrominoTilingsOfYoungDiagrams.arm rows b).sum)                 (List.drop a rows).sum)",
+      "LTrominoTilingsOfYoungDiagrams.glue": "∀ {rows : List Nat} {a b U : Nat},   instLENat.le 2 a →     instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows a) b →       Iff         (LTrominoTilingsOfYoungDiagrams.Covered fun i j =>           And (instLTNat.lt j (LTrominoTilingsOfYoungDiagrams.rowLength rows i))             (Not (And (Eq i 0) (Eq (U.testBit j) Bool.true))))         (Exists fun q =>           And             (∀ (j : Nat),               Eq (q.testBit j) Bool.true →                 And (instLENat.le j b)                   (instLTNat.lt j (LTrominoTilingsOfYoungDiagrams.rowLength rows (instHSub.hSub a 1))))             (And               (LTrominoTilingsOfYoungDiagrams.Covered                 (LTrominoTilingsOfYoungDiagrams.Cols (instHSub.hSub a 1)                   (List.cons q (List.map LTrominoTilingsOfYoungDiagrams.full (List.drop a rows)))))               (LTrominoTilingsOfYoungDiagrams.Covered fun i j =>                 And (instLTNat.lt i a)                   (And (instLTNat.lt j (LTrominoTilingsOfYoungDiagrams.rowLength rows i))                     (And (Not (And (Eq i 0) (Eq (U.testBit j) Bool.true)))                       (Not (And (Eq i (instHSub.hSub a 1)) (Eq (q.testBit j) Bool.true))))))))",
+      "LTrominoTilingsOfYoungDiagrams.smallTable_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 5 LTrominoTilingsOfYoungDiagrams.smallTable) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.smallTable_full": "Eq (LTrominoTilingsOfYoungDiagrams.tableFull 5 4 LTrominoTilingsOfYoungDiagrams.smallTable) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.tab2_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 2     (LTrominoTilingsOfYoungDiagrams.SmallState.next LTrominoTilingsOfYoungDiagrams.smallTable 2)     LTrominoTilingsOfYoungDiagrams.SmallState.same LTrominoTilingsOfYoungDiagrams.tab2)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.tab2_pairs": "Eq   (LTrominoTilingsOfYoungDiagrams.pairsChecked LTrominoTilingsOfYoungDiagrams.smallTable 2     LTrominoTilingsOfYoungDiagrams.tab2 LTrominoTilingsOfYoungDiagrams.bad2)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.tab3_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 3     (LTrominoTilingsOfYoungDiagrams.SmallState.next LTrominoTilingsOfYoungDiagrams.smallTable 3)     LTrominoTilingsOfYoungDiagrams.SmallState.same LTrominoTilingsOfYoungDiagrams.tab3)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.tab3_pairs": "Eq   (LTrominoTilingsOfYoungDiagrams.pairsChecked LTrominoTilingsOfYoungDiagrams.smallTable 3     LTrominoTilingsOfYoungDiagrams.tab3 LTrominoTilingsOfYoungDiagrams.bad3)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.tab4_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 4     (LTrominoTilingsOfYoungDiagrams.SmallState.next LTrominoTilingsOfYoungDiagrams.smallTable 4)     LTrominoTilingsOfYoungDiagrams.SmallState.same LTrominoTilingsOfYoungDiagrams.tab4)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.tab4_pairs": "Eq   (LTrominoTilingsOfYoungDiagrams.pairsChecked LTrominoTilingsOfYoungDiagrams.smallTable 4     LTrominoTilingsOfYoungDiagrams.tab4 LTrominoTilingsOfYoungDiagrams.bad4)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.same_eq": "∀ (s t : LTrominoTilingsOfYoungDiagrams.SmallState), Eq (s.same t) Bool.true → Eq s t",
+      "LTrominoTilingsOfYoungDiagrams.smallState_m": "∀ (c : Nat) (hs : List Nat),   Eq (LTrominoTilingsOfYoungDiagrams.smallState c hs).m     (LTrominoTilingsOfYoungDiagrams.bites LTrominoTilingsOfYoungDiagrams.smallTable hs)",
+      "LTrominoTilingsOfYoungDiagrams.smallState_x": "∀ (c h : Nat) (hs : List Nat),   Eq (LTrominoTilingsOfYoungDiagrams.smallState c (List.cons h hs)).x     (ite (Eq h c)       (LTrominoTilingsOfYoungDiagrams.bites LTrominoTilingsOfYoungDiagrams.smallTable         (List.cons (instHSub.hSub c 1) hs))       0)",
+      "LTrominoTilingsOfYoungDiagrams.testBit_coreLetter": "∀ (c q i j : Nat),   instLENat.le 1 c →     Iff       (Eq ((LTrominoTilingsOfYoungDiagrams.full (LTrominoTilingsOfYoungDiagrams.coreLetter c q j)).testBit i) Bool.true)       (And (instLTNat.lt i c) (Not (And (Eq i (instHSub.hSub c 1)) (Eq (q.testBit j) Bool.true))))",
+      "LTrominoTilingsOfYoungDiagrams.coreWord_cols": "∀ (c q i j : Nat),   instLENat.le 1 c →     Iff       (LTrominoTilingsOfYoungDiagrams.Cols 0         (List.map LTrominoTilingsOfYoungDiagrams.full (LTrominoTilingsOfYoungDiagrams.coreWord c q)) i j)       (And (instLTNat.lt j c)         (And (instLTNat.lt i c) (Not (And (Eq i (instHSub.hSub c 1)) (Eq (q.testBit j) Bool.true)))))",
+      "LTrominoTilingsOfYoungDiagrams.fits_iff": "∀ {c q : Nat},   instLENat.le 1 c →     instLENat.le c 4 →       ∀ (hs : List Nat),         (∀ (h : Nat), List.instMembership.mem hs h → instLENat.le h 4) →           ∀ (A : LTrominoTilingsOfYoungDiagrams.SmallState),             Eq (bif q.testBit c then A.x else A.m)                 (LTrominoTilingsOfYoungDiagrams.bites LTrominoTilingsOfYoungDiagrams.smallTable hs) →               Iff (Eq (LTrominoTilingsOfYoungDiagrams.fits LTrominoTilingsOfYoungDiagrams.smallTable c q A) Bool.true)                 (LTrominoTilingsOfYoungDiagrams.Covered                   (LTrominoTilingsOfYoungDiagrams.Cols 0                     (List.map LTrominoTilingsOfYoungDiagrams.full                       (instHAppendOfAppend.hAppend (LTrominoTilingsOfYoungDiagrams.coreWord c q) hs))))",
+      "LTrominoTilingsOfYoungDiagrams.small_covered": "∀ {rows : List Nat} {c : Nat},   instLENat.le 2 c →     instLENat.le c 4 →       List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →         instLENat.le c (LTrominoTilingsOfYoungDiagrams.rowLength rows (instHSub.hSub c 1)) →           instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows c) c →             LTrominoTilingsOfYoungDiagrams.Word c (LTrominoTilingsOfYoungDiagrams.arm rows c) →               LTrominoTilingsOfYoungDiagrams.Word c (List.drop c rows) →                 Iff                   (LTrominoTilingsOfYoungDiagrams.Covered fun i j =>                     instLTNat.lt j (LTrominoTilingsOfYoungDiagrams.rowLength rows i))                   (Exists fun q =>                     And (instLTNat.lt q (instHPow.hPow 2 (instHAdd.hAdd c 1)))                       (And (Eq ((LTrominoTilingsOfYoungDiagrams.smallState c (List.drop c rows)).m.testBit q) Bool.true)                         (Eq                           (LTrominoTilingsOfYoungDiagrams.fits LTrominoTilingsOfYoungDiagrams.smallTable c q                             (LTrominoTilingsOfYoungDiagrams.smallState c (LTrominoTilingsOfYoungDiagrams.arm rows c)))                           Bool.true)))",
+      "LTrominoTilingsOfYoungDiagrams.small_tileable": "∀ {rows : List Nat} {c : Nat} {tab : List (List LTrominoTilingsOfYoungDiagrams.SmallState)}   {bad : Nat → LTrominoTilingsOfYoungDiagrams.SmallState → Nat → LTrominoTilingsOfYoungDiagrams.SmallState → Bool},   instLENat.le 2 c →     instLENat.le c 4 →       Eq           (LTrominoTilingsOfYoungDiagrams.closed c             (LTrominoTilingsOfYoungDiagrams.SmallState.next LTrominoTilingsOfYoungDiagrams.smallTable c)             LTrominoTilingsOfYoungDiagrams.SmallState.same tab)           Bool.true →         List.instMembership.mem (tab.getD 0 List.nil) LTrominoTilingsOfYoungDiagrams.SmallState.start →           Eq (LTrominoTilingsOfYoungDiagrams.pairsChecked LTrominoTilingsOfYoungDiagrams.smallTable c tab bad)               Bool.true →             List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →               instLENat.le c (LTrominoTilingsOfYoungDiagrams.rowLength rows (instHSub.hSub c 1)) →                 instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows c) c →                   LTrominoTilingsOfYoungDiagrams.Word c (LTrominoTilingsOfYoungDiagrams.arm rows c) →                     LTrominoTilingsOfYoungDiagrams.Word c (List.drop c rows) →                       Eq                           (instHMod.hMod                             (instHAdd.hAdd                               (instHAdd.hAdd (instHMul.hMul c c)                                 (LTrominoTilingsOfYoungDiagrams.smallState c                                     (LTrominoTilingsOfYoungDiagrams.arm rows c)).rest)                               (LTrominoTilingsOfYoungDiagrams.smallState c (List.drop c rows)).rest)                             3)                           0 →                         Iff (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows))                           (Eq                             (bad ((LTrominoTilingsOfYoungDiagrams.arm rows c).headD 0)                               (LTrominoTilingsOfYoungDiagrams.smallState c (LTrominoTilingsOfYoungDiagrams.arm rows c))                               ((List.drop c rows).headD 0)                               (LTrominoTilingsOfYoungDiagrams.smallState c (List.drop c rows)))                             Bool.false)",
+      "LTrominoTilingsOfYoungDiagrams.armTable5_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 6 LTrominoTilingsOfYoungDiagrams.armTable5) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.armStates5_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 5     (LTrominoTilingsOfYoungDiagrams.BigState.next LTrominoTilingsOfYoungDiagrams.armTable5)     LTrominoTilingsOfYoungDiagrams.BigState.same LTrominoTilingsOfYoungDiagrams.armStates5)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.legTable5_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 5 LTrominoTilingsOfYoungDiagrams.legTable5) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.legStates5_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 4     (LTrominoTilingsOfYoungDiagrams.BigState.next LTrominoTilingsOfYoungDiagrams.legTable5)     LTrominoTilingsOfYoungDiagrams.BigState.same LTrominoTilingsOfYoungDiagrams.legStates5)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.entries5_ok": "Eq (LTrominoTilingsOfYoungDiagrams.entries5.all fun e => LTrominoTilingsOfYoungDiagrams.Entry.ok 5 e) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.pairs5": "Eq   (LTrominoTilingsOfYoungDiagrams.basePairs 5 LTrominoTilingsOfYoungDiagrams.entries5     LTrominoTilingsOfYoungDiagrams.armStates5 LTrominoTilingsOfYoungDiagrams.legStates5)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.armTable6_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 7 LTrominoTilingsOfYoungDiagrams.armTable6) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.armStates6_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 6     (LTrominoTilingsOfYoungDiagrams.BigState.next LTrominoTilingsOfYoungDiagrams.armTable6)     LTrominoTilingsOfYoungDiagrams.BigState.same LTrominoTilingsOfYoungDiagrams.armStates6)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.legTable6_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 5 LTrominoTilingsOfYoungDiagrams.legTable6) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.legStates6_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 4     (LTrominoTilingsOfYoungDiagrams.BigState.next LTrominoTilingsOfYoungDiagrams.legTable6)     LTrominoTilingsOfYoungDiagrams.BigState.same LTrominoTilingsOfYoungDiagrams.legStates6)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.entries6_ok": "Eq (LTrominoTilingsOfYoungDiagrams.entries6.all fun e => LTrominoTilingsOfYoungDiagrams.Entry.ok 6 e) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.pairs6": "Eq   (LTrominoTilingsOfYoungDiagrams.basePairs 6 LTrominoTilingsOfYoungDiagrams.entries6     LTrominoTilingsOfYoungDiagrams.armStates6 LTrominoTilingsOfYoungDiagrams.legStates6)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.armTable7_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 8 LTrominoTilingsOfYoungDiagrams.armTable7) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.armStates7_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 7     (LTrominoTilingsOfYoungDiagrams.BigState.next LTrominoTilingsOfYoungDiagrams.armTable7)     LTrominoTilingsOfYoungDiagrams.BigState.same LTrominoTilingsOfYoungDiagrams.armStates7)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.legTable7_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 5 LTrominoTilingsOfYoungDiagrams.legTable7) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.legStates7_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 4     (LTrominoTilingsOfYoungDiagrams.BigState.next LTrominoTilingsOfYoungDiagrams.legTable7)     LTrominoTilingsOfYoungDiagrams.BigState.same LTrominoTilingsOfYoungDiagrams.legStates7)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.entries7_ok": "Eq (LTrominoTilingsOfYoungDiagrams.entries7.all fun e => LTrominoTilingsOfYoungDiagrams.Entry.ok 7 e) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.pairs7": "Eq   (LTrominoTilingsOfYoungDiagrams.basePairs 7 LTrominoTilingsOfYoungDiagrams.entries7     LTrominoTilingsOfYoungDiagrams.armStates7 LTrominoTilingsOfYoungDiagrams.legStates7)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.armTable8_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 9 LTrominoTilingsOfYoungDiagrams.armTable8) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.armStates8_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 8     (LTrominoTilingsOfYoungDiagrams.BigState.next LTrominoTilingsOfYoungDiagrams.armTable8)     LTrominoTilingsOfYoungDiagrams.BigState.same LTrominoTilingsOfYoungDiagrams.armStates8)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.legTable8_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 5 LTrominoTilingsOfYoungDiagrams.legTable8) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.legStates8_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 4     (LTrominoTilingsOfYoungDiagrams.BigState.next LTrominoTilingsOfYoungDiagrams.legTable8)     LTrominoTilingsOfYoungDiagrams.BigState.same LTrominoTilingsOfYoungDiagrams.legStates8)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.entries8_ok": "Eq (LTrominoTilingsOfYoungDiagrams.entries8.all fun e => LTrominoTilingsOfYoungDiagrams.Entry.ok 8 e) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.pairs8": "Eq   (LTrominoTilingsOfYoungDiagrams.basePairs 8 LTrominoTilingsOfYoungDiagrams.entries8     LTrominoTilingsOfYoungDiagrams.armStates8 LTrominoTilingsOfYoungDiagrams.legStates8)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.stripTable_sound": "Eq (LTrominoTilingsOfYoungDiagrams.tableSound 5 LTrominoTilingsOfYoungDiagrams.stripTable) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.stripArms_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.closed 5     (LTrominoTilingsOfYoungDiagrams.BigState.next LTrominoTilingsOfYoungDiagrams.stripTable)     LTrominoTilingsOfYoungDiagrams.BigState.same LTrominoTilingsOfYoungDiagrams.stripArms)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.stripStates_closed": "Eq   (LTrominoTilingsOfYoungDiagrams.stripClosed LTrominoTilingsOfYoungDiagrams.stripTable     LTrominoTilingsOfYoungDiagrams.stripArms LTrominoTilingsOfYoungDiagrams.stripStates)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.stripEntries_ok": "Eq (LTrominoTilingsOfYoungDiagrams.stripEntries.all fun e => e.stripOk) Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.strip_pairs": "Eq   (LTrominoTilingsOfYoungDiagrams.stripPairs LTrominoTilingsOfYoungDiagrams.stripEntries     LTrominoTilingsOfYoungDiagrams.stripStates)   Bool.true",
+      "LTrominoTilingsOfYoungDiagrams.base_cover": "∀ {a : Nat} {T TL : LTrominoTilingsOfYoungDiagrams.Table}   {arms legs : List (List LTrominoTilingsOfYoungDiagrams.BigState)} {es : List LTrominoTilingsOfYoungDiagrams.Entry},   instLENat.le 5 a →     Eq (LTrominoTilingsOfYoungDiagrams.tableSound (instHAdd.hAdd a 1) T) Bool.true →       Eq           (LTrominoTilingsOfYoungDiagrams.closed a (LTrominoTilingsOfYoungDiagrams.BigState.next T)             LTrominoTilingsOfYoungDiagrams.BigState.same arms)           Bool.true →         List.instMembership.mem (arms.getD 0 List.nil) LTrominoTilingsOfYoungDiagrams.BigState.start →           Eq (LTrominoTilingsOfYoungDiagrams.tableSound 5 TL) Bool.true →             Eq                 (LTrominoTilingsOfYoungDiagrams.closed 4 (LTrominoTilingsOfYoungDiagrams.BigState.next TL)                   LTrominoTilingsOfYoungDiagrams.BigState.same legs)                 Bool.true →               List.instMembership.mem (legs.getD 0 List.nil) LTrominoTilingsOfYoungDiagrams.BigState.start →                 Eq (es.all fun e => LTrominoTilingsOfYoungDiagrams.Entry.ok a e) Bool.true →                   Eq (LTrominoTilingsOfYoungDiagrams.basePairs a es arms legs) Bool.true →                     ∀ {rows : List Nat},                       List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →                         (∀ (n : Nat), List.instMembership.mem rows n → instLTNat.lt 0 n) →                           instLENat.le (List.count 1 rows) 1 →                             instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows 0)                                 (instHAdd.hAdd (LTrominoTilingsOfYoungDiagrams.rowLength rows 1) 1) →                               instLENat.le 5 (LTrominoTilingsOfYoungDiagrams.rowLength rows (instHSub.hSub a 1)) →                                 instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows a) 4 →                                   Exists fun f =>                                     And (List.instMembership.mem LTrominoTilingsOfYoungDiagrams.notches f)                                       (And (Eq (instHMod.hMod f.snd 3) (instHMod.hMod rows.sum 3))                                         (LTrominoTilingsOfYoungDiagrams.Notched rows f.fst))",
+      "LTrominoTilingsOfYoungDiagrams.strip_cover": "∀ {rows : List Nat},   List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →     instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows 0)         (instHAdd.hAdd (LTrominoTilingsOfYoungDiagrams.rowLength rows 1) 1) →       instLENat.le 5 (LTrominoTilingsOfYoungDiagrams.rowLength rows 5) →         ∀ {g : Prod Nat Nat},           List.instMembership.mem LTrominoTilingsOfYoungDiagrams.notches g →             Eq (instHMod.hMod g.snd 3)                 (instHMod.hMod (List.cons (LTrominoTilingsOfYoungDiagrams.rowLength rows 5) (List.drop 5 rows)).sum 3) →               LTrominoTilingsOfYoungDiagrams.Notched                   (List.cons (LTrominoTilingsOfYoungDiagrams.rowLength rows 5) (List.drop 5 rows)) g.fst →                 Exists fun f =>                   And (List.instMembership.mem LTrominoTilingsOfYoungDiagrams.notches f)                     (And (Eq (instHMod.hMod f.snd 3) (instHMod.hMod rows.sum 3))                       (LTrominoTilingsOfYoungDiagrams.Notched rows f.fst))",
+      "LTrominoTilingsOfYoungDiagrams.notched_five": "∀ (rows : List Nat),   List.Pairwise (fun x1 x2 => GE.ge x1 x2) rows →     (∀ (n : Nat), List.instMembership.mem rows n → instLTNat.lt 0 n) →       instLENat.le (List.count 1 rows) 1 →         instLENat.le (LTrominoTilingsOfYoungDiagrams.rowLength rows 0)             (instHAdd.hAdd (LTrominoTilingsOfYoungDiagrams.rowLength rows 1) 1) →           instLENat.le 5 (LTrominoTilingsOfYoungDiagrams.rowLength rows 4) →             Exists fun f =>               And (List.instMembership.mem LTrominoTilingsOfYoungDiagrams.notches f)                 (And (Eq (instHMod.hMod f.snd 3) (instHMod.hMod rows.sum 3))                   (LTrominoTilingsOfYoungDiagrams.Notched rows f.fst))",
+      "LTrominoTilingsOfYoungDiagrams.smallState_flags": "∀ (c : Nat) (hs : List Nat),   And (Eq (LTrominoTilingsOfYoungDiagrams.smallState c hs).rest (instHMod.hMod hs.sum 3))     (And (Eq (LTrominoTilingsOfYoungDiagrams.smallState c hs).one (ite (Eq (List.count 1 hs) 0) 0 1))       (And (Eq (LTrominoTilingsOfYoungDiagrams.smallState c hs).two (ite (Eq (List.count 2 hs) 0) 0 1))         (Eq (LTrominoTilingsOfYoungDiagrams.smallState c hs).odd (instHMod.hMod (List.count 3 hs) 2))))"
+    },
+    "verify_axiom_queries_count": 130,
+    "trusted_definition_surface": [
+      "LTrominoTilingsOfYoungDiagrams.B0 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.B1 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.B2 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.BigState (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.BigState.m (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.BigState.mk (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.BigState.next (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.BigState.rest (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.BigState.same (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.BigState.start (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.BoundaryCondition (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Cell (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Cols (LTrominoTilingsOfYoungDiagrams.Columns)",
+      "LTrominoTilingsOfYoungDiagrams.Corner (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Corner.casesOn (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Corner.ctorIdx (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Corner.ne (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Corner.nw (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Corner.rec (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Corner.se (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Corner.sw (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Covered (LTrominoTilingsOfYoungDiagrams.Cover)",
+      "LTrominoTilingsOfYoungDiagrams.CoveredBy (LTrominoTilingsOfYoungDiagrams.Cover)",
+      "LTrominoTilingsOfYoungDiagrams.Entry (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.Entry.bite (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.Entry.count (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.Entry.last (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.Entry.mk (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.Entry.notch (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.Entry.ok (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.Entry.path (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.Entry.stripOk (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.Exceptional (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.ExceptionalOne (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.ExceptionalThree (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.ExceptionalTwo (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.IsPartition (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.IsTiling (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.MeetsColumn (LTrominoTilingsOfYoungDiagrams.Cuts)",
+      "LTrominoTilingsOfYoungDiagrams.Notched (LTrominoTilingsOfYoungDiagrams.FiveSquare)",
+      "LTrominoTilingsOfYoungDiagrams.OppositeNeighbours (LTrominoTilingsOfYoungDiagrams.Cuts)",
+      "LTrominoTilingsOfYoungDiagrams.Pair (LTrominoTilingsOfYoungDiagrams.Cover)",
+      "LTrominoTilingsOfYoungDiagrams.Region (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.m (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.mk (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.next (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.odd (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.one (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.rest (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.same (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.start (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.two (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.SmallState.x (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.Table (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.Tile (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.casesOn (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.cells (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.cells.match_1 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.col (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.has (LTrominoTilingsOfYoungDiagrams.Cover)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.missing (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.mk (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.rec (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.row (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Tile.transpose (LTrominoTilingsOfYoungDiagrams.Transpose)",
+      "LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Triple (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.Word (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.allowed (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.arm (LTrominoTilingsOfYoungDiagrams.Arms)",
+      "LTrominoTilingsOfYoungDiagrams.armStates5 (LTrominoTilingsOfYoungDiagrams.Base5)",
+      "LTrominoTilingsOfYoungDiagrams.armStates6 (LTrominoTilingsOfYoungDiagrams.Base6)",
+      "LTrominoTilingsOfYoungDiagrams.armStates7 (LTrominoTilingsOfYoungDiagrams.Base7)",
+      "LTrominoTilingsOfYoungDiagrams.armStates8 (LTrominoTilingsOfYoungDiagrams.Base8)",
+      "LTrominoTilingsOfYoungDiagrams.armTable5 (LTrominoTilingsOfYoungDiagrams.Base5)",
+      "LTrominoTilingsOfYoungDiagrams.armTable6 (LTrominoTilingsOfYoungDiagrams.Base6)",
+      "LTrominoTilingsOfYoungDiagrams.armTable7 (LTrominoTilingsOfYoungDiagrams.Base7)",
+      "LTrominoTilingsOfYoungDiagrams.armTable8 (LTrominoTilingsOfYoungDiagrams.Base8)",
+      "LTrominoTilingsOfYoungDiagrams.bad2 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.bad3 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.bad4 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.basePairs (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.bites (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.chain (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.chain._f (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.chain._sparseCasesOn_1 (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.chain._sparseCasesOn_2 (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.chain.match_1 (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.closed (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.columnHeight (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.coreCol (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.coreLetter (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.coreWord (LTrominoTilingsOfYoungDiagrams.SmallSquares)",
+      "LTrominoTilingsOfYoungDiagrams.cover (LTrominoTilingsOfYoungDiagrams.Cover)",
+      "LTrominoTilingsOfYoungDiagrams.cover._f (LTrominoTilingsOfYoungDiagrams.Cover)",
+      "LTrominoTilingsOfYoungDiagrams.cover.match_1 (LTrominoTilingsOfYoungDiagrams.Cover)",
+      "LTrominoTilingsOfYoungDiagrams.diagram (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.durfeeSide (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.entries5 (LTrominoTilingsOfYoungDiagrams.Base5)",
+      "LTrominoTilingsOfYoungDiagrams.entries6 (LTrominoTilingsOfYoungDiagrams.Base6)",
+      "LTrominoTilingsOfYoungDiagrams.entries7 (LTrominoTilingsOfYoungDiagrams.Base7)",
+      "LTrominoTilingsOfYoungDiagrams.entries8 (LTrominoTilingsOfYoungDiagrams.Base8)",
+      "LTrominoTilingsOfYoungDiagrams.even3 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.even31 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.fits (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.full (LTrominoTilingsOfYoungDiagrams.Columns)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqCorner (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqCorner._proof_1 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqCorner._proof_2 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqTile (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqTile.decEq (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqTile.decEq._proof_1 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqTile.decEq._proof_3 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqTile.decEq._proof_4 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqTile.decEq._proof_5 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.instDecidableEqTile.decEq.match_1 (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.legStates5 (LTrominoTilingsOfYoungDiagrams.Base5)",
+      "LTrominoTilingsOfYoungDiagrams.legStates6 (LTrominoTilingsOfYoungDiagrams.Base6)",
+      "LTrominoTilingsOfYoungDiagrams.legStates7 (LTrominoTilingsOfYoungDiagrams.Base7)",
+      "LTrominoTilingsOfYoungDiagrams.legStates8 (LTrominoTilingsOfYoungDiagrams.Base8)",
+      "LTrominoTilingsOfYoungDiagrams.legTable5 (LTrominoTilingsOfYoungDiagrams.Base5)",
+      "LTrominoTilingsOfYoungDiagrams.legTable6 (LTrominoTilingsOfYoungDiagrams.Base6)",
+      "LTrominoTilingsOfYoungDiagrams.legTable7 (LTrominoTilingsOfYoungDiagrams.Base7)",
+      "LTrominoTilingsOfYoungDiagrams.legTable8 (LTrominoTilingsOfYoungDiagrams.Base8)",
+      "LTrominoTilingsOfYoungDiagrams.low3 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.notches (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.odd31 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.pairsChecked (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.reach (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.rowLength (LTrominoTilingsOfYoungDiagrams.Diagram)",
+      "LTrominoTilingsOfYoungDiagrams.smallState (LTrominoTilingsOfYoungDiagrams.SmallSquares)",
+      "LTrominoTilingsOfYoungDiagrams.smallTable (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.step (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.stripArms (LTrominoTilingsOfYoungDiagrams.Strip)",
+      "LTrominoTilingsOfYoungDiagrams.stripClosed (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.stripCol (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.stripEntries (LTrominoTilingsOfYoungDiagrams.Strip)",
+      "LTrominoTilingsOfYoungDiagrams.stripPairs (LTrominoTilingsOfYoungDiagrams.Checks)",
+      "LTrominoTilingsOfYoungDiagrams.stripStates (LTrominoTilingsOfYoungDiagrams.Strip)",
+      "LTrominoTilingsOfYoungDiagrams.stripTable (LTrominoTilingsOfYoungDiagrams.Strip)",
+      "LTrominoTilingsOfYoungDiagrams.tab2 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.tab3 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.tab4 (LTrominoTilingsOfYoungDiagrams.SmallTables)",
+      "LTrominoTilingsOfYoungDiagrams.tableFull (LTrominoTilingsOfYoungDiagrams.Words)",
+      "LTrominoTilingsOfYoungDiagrams.tableSound (LTrominoTilingsOfYoungDiagrams.Words)",
+      "_private.LTrominoTilingsOfYoungDiagrams.Transpose.0.LTrominoTilingsOfYoungDiagrams.Tile.transpose.match_1 (LTrominoTilingsOfYoungDiagrams.Transpose)"
+    ],
+    "custom_definition_count": 147,
+    "spec_comparator_checked": 35,
+    "spec_comparator_theorems_checked": 3,
+    "spec_comparator_definitions_checked": 32,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "LTrominoTilingsOfYoungDiagrams.classification": "∀ (rows : List ℕ), LTrominoTilingsOfYoungDiagrams.IsPartition rows → (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows) ↔ 3 ∣ rows.sum ∧ LTrominoTilingsOfYoungDiagrams.BoundaryCondition rows ∧ ¬LTrominoTilingsOfYoungDiagrams.Exceptional rows)",
+      "LTrominoTilingsOfYoungDiagrams.five_square": "∀ (rows : List ℕ), LTrominoTilingsOfYoungDiagrams.IsPartition rows → 5 ≤ LTrominoTilingsOfYoungDiagrams.rowLength rows 4 → (LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows) ↔ 3 ∣ rows.sum ∧ LTrominoTilingsOfYoungDiagrams.BoundaryCondition rows)",
+      "LTrominoTilingsOfYoungDiagrams.exceptional_bound": "∀ (rows : List ℕ), LTrominoTilingsOfYoungDiagrams.IsPartition rows → LTrominoTilingsOfYoungDiagrams.Exceptional rows → LTrominoTilingsOfYoungDiagrams.durfeeSide rows ≤ 4"
+    },
+    "statement_sha256": {
+      "LTrominoTilingsOfYoungDiagrams.classification": "8138e6de2ac47903850986ad595aa2d2c75978656c203548d020f246ac0e6269",
+      "LTrominoTilingsOfYoungDiagrams.five_square": "33b6a760770332257d7ecd67bffba65b70b62759346726b89959fe226f4cb4fe",
+      "LTrominoTilingsOfYoungDiagrams.exceptional_bound": "513f9271f29af7840e0b6290aee079e069ccceaf504c647787ed8ce938e17acf"
+    },
+    "binders": {
+      "LTrominoTilingsOfYoungDiagrams.classification": 2,
+      "LTrominoTilingsOfYoungDiagrams.five_square": 3,
+      "LTrominoTilingsOfYoungDiagrams.exceptional_bound": 3
+    },
+    "witness_coverage": {
+      "LTrominoTilingsOfYoungDiagrams.classification": "required",
+      "LTrominoTilingsOfYoungDiagrams.five_square": "required",
+      "LTrominoTilingsOfYoungDiagrams.exceptional_bound": "required"
+    },
+    "nonvacuity": {
+      "LTrominoTilingsOfYoungDiagrams.classification": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows), True",
+      "LTrominoTilingsOfYoungDiagrams.five_square": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows) (_ : 5 ≤ LTrominoTilingsOfYoungDiagrams.rowLength rows 4), True",
+      "LTrominoTilingsOfYoungDiagrams.exceptional_bound": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows) (_ : LTrominoTilingsOfYoungDiagrams.Exceptional rows), True"
+    },
+    "witnesses": {
+      "LTrominoTilingsOfYoungDiagrams.classification": [
+        "LTrominoTilingsOfYoungDiagrams.Sanity.classification_nonvacuous"
+      ],
+      "LTrominoTilingsOfYoungDiagrams.exceptional_bound": [
+        "LTrominoTilingsOfYoungDiagrams.Sanity.exceptional_bound_nonvacuous"
+      ],
+      "LTrominoTilingsOfYoungDiagrams.five_square": [
+        "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_nonvacuous"
+      ]
+    },
+    "surface": [
+      "LTrominoTilingsOfYoungDiagrams.Exceptional",
+      "LTrominoTilingsOfYoungDiagrams.ExceptionalThree",
+      "LTrominoTilingsOfYoungDiagrams.ExceptionalTwo",
+      "LTrominoTilingsOfYoungDiagrams.B2",
+      "LTrominoTilingsOfYoungDiagrams.Triple",
+      "LTrominoTilingsOfYoungDiagrams.B1",
+      "LTrominoTilingsOfYoungDiagrams.B0",
+      "LTrominoTilingsOfYoungDiagrams.columnHeight",
+      "LTrominoTilingsOfYoungDiagrams.rowLength",
+      "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
+      "LTrominoTilingsOfYoungDiagrams.BoundaryCondition",
+      "LTrominoTilingsOfYoungDiagrams.diagram",
+      "LTrominoTilingsOfYoungDiagrams.Cell",
+      "LTrominoTilingsOfYoungDiagrams.Region",
+      "LTrominoTilingsOfYoungDiagrams.Tileable",
+      "LTrominoTilingsOfYoungDiagrams.IsTiling",
+      "LTrominoTilingsOfYoungDiagrams.Tile.cells",
+      "LTrominoTilingsOfYoungDiagrams.Tile",
+      "LTrominoTilingsOfYoungDiagrams.Tile.mk",
+      "LTrominoTilingsOfYoungDiagrams.Corner",
+      "LTrominoTilingsOfYoungDiagrams.Corner.se",
+      "LTrominoTilingsOfYoungDiagrams.Corner.sw",
+      "LTrominoTilingsOfYoungDiagrams.Corner.ne",
+      "LTrominoTilingsOfYoungDiagrams.Corner.nw",
+      "LTrominoTilingsOfYoungDiagrams.Corner.rec",
+      "LTrominoTilingsOfYoungDiagrams.IsPartition",
+      "LTrominoTilingsOfYoungDiagrams.durfeeSide"
+    ],
+    "domain_model_surface": [
+      "LTrominoTilingsOfYoungDiagrams.Exceptional",
+      "LTrominoTilingsOfYoungDiagrams.ExceptionalThree",
+      "LTrominoTilingsOfYoungDiagrams.ExceptionalTwo",
+      "LTrominoTilingsOfYoungDiagrams.B2",
+      "LTrominoTilingsOfYoungDiagrams.Triple",
+      "LTrominoTilingsOfYoungDiagrams.B1",
+      "LTrominoTilingsOfYoungDiagrams.B0",
+      "LTrominoTilingsOfYoungDiagrams.columnHeight",
+      "LTrominoTilingsOfYoungDiagrams.rowLength",
+      "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
+      "LTrominoTilingsOfYoungDiagrams.BoundaryCondition",
+      "LTrominoTilingsOfYoungDiagrams.diagram",
+      "LTrominoTilingsOfYoungDiagrams.Cell",
+      "LTrominoTilingsOfYoungDiagrams.Region",
+      "LTrominoTilingsOfYoungDiagrams.Tileable",
+      "LTrominoTilingsOfYoungDiagrams.IsTiling",
+      "LTrominoTilingsOfYoungDiagrams.Tile.cells",
+      "LTrominoTilingsOfYoungDiagrams.Tile",
+      "LTrominoTilingsOfYoungDiagrams.Corner",
+      "LTrominoTilingsOfYoungDiagrams.IsPartition",
+      "LTrominoTilingsOfYoungDiagrams.durfeeSide"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "LTrominoTilingsOfYoungDiagrams.B0",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "LTrominoTilingsOfYoungDiagrams.B1",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "LTrominoTilingsOfYoungDiagrams.B2",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "LTrominoTilingsOfYoungDiagrams.durfeeSide",
+        "details": [
+          "Nat.findGreatest"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.increasing_rows_rejected",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.IsPartition [1, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Region",
+          "LTrominoTilingsOfYoungDiagrams.Tile",
+          "LTrominoTilingsOfYoungDiagrams.IsTiling",
+          "LTrominoTilingsOfYoungDiagrams.OppositeNeighbours",
+          "LTrominoTilingsOfYoungDiagrams.Cell"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.cut_without_closed_is_false",
+        "statement": "¬∀ (region : LTrominoTilingsOfYoungDiagrams.Region) (tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile) (j toward away : ℕ), LTrominoTilingsOfYoungDiagrams.IsTiling tiles region → LTrominoTilingsOfYoungDiagrams.OppositeNeighbours j toward away → (∀ (r : ℕ), (r, j) ∈ region ↔ 1 ≤ r ∧ r ≤ 3) → (4, toward) ∉ region → ∀ (r : ℕ), 1 ≤ r → r ≤ 3 → (r, toward) ∈ region"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Exceptional"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.hook_outside_exceptions",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.Exceptional [2, 1]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Covered",
+          "LTrominoTilingsOfYoungDiagrams.rowLength"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.one_row_not_covered",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.Covered fun (i j : ℕ) => j < LTrominoTilingsOfYoungDiagrams.rowLength [3] i"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.B0"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.b0_even_base",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.B0 (4, 4, 4)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.classification_nonvacuous",
+        "statement": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.columnHeight"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.column_three_has_fewer_cells",
+        "statement": "LTrominoTilingsOfYoungDiagrams.columnHeight [3, 2, 1] 3 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition",
+          "LTrominoTilingsOfYoungDiagrams.Exceptional"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.three_square_exceptional",
+        "statement": "LTrominoTilingsOfYoungDiagrams.IsPartition [3, 3, 3] ∧ LTrominoTilingsOfYoungDiagrams.Exceptional [3, 3, 3]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.B2"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.b2_wrong_residue",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.B2 (4, 3, 3)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsTiling",
+          "LTrominoTilingsOfYoungDiagrams.Tile",
+          "LTrominoTilingsOfYoungDiagrams.diagram"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.empty_tiling_misses_hook",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.IsTiling ∅ (LTrominoTilingsOfYoungDiagrams.diagram [2, 1])"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Region",
+          "LTrominoTilingsOfYoungDiagrams.Tile",
+          "LTrominoTilingsOfYoungDiagrams.IsTiling",
+          "LTrominoTilingsOfYoungDiagrams.OppositeNeighbours",
+          "LTrominoTilingsOfYoungDiagrams.Cell",
+          "LTrominoTilingsOfYoungDiagrams.MeetsColumn"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.exposed_column_nonvacuous",
+        "statement": "∃ (s : LTrominoTilingsOfYoungDiagrams.Region) (ts : Finset LTrominoTilingsOfYoungDiagrams.Tile) (j : ℕ) (toward : ℕ) (away : ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsTiling ts s) (_ : LTrominoTilingsOfYoungDiagrams.OppositeNeighbours j toward away) (_ : ∀ (r : ℕ), (r, j) ∈ s ↔ 1 ≤ r ∧ r ≤ 3) (_ : (4, toward) ∉ s) (_ : ∀ t ∈ ts, LTrominoTilingsOfYoungDiagrams.MeetsColumn t j → ¬LTrominoTilingsOfYoungDiagrams.MeetsColumn t away) (r : ℕ) (_ : 1 ≤ r) (_ : r ≤ 3), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.BoundaryCondition"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.one_row_fails_boundary",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.BoundaryCondition [3]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Tileable",
+          "LTrominoTilingsOfYoungDiagrams.diagram",
+          "LTrominoTilingsOfYoungDiagrams.OppositeNeighbours",
+          "LTrominoTilingsOfYoungDiagrams.Region",
+          "LTrominoTilingsOfYoungDiagrams.Cell",
+          "LTrominoTilingsOfYoungDiagrams.Tile",
+          "LTrominoTilingsOfYoungDiagrams.Sanity.rectangleTiles",
+          "LTrominoTilingsOfYoungDiagrams.MeetsColumn"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.unguarded_cut_counterexample",
+        "statement": "LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram [2, 2, 2]) ∧ LTrominoTilingsOfYoungDiagrams.OppositeNeighbours 2 3 1 ∧ (∀ (r : ℕ), (r, 2) ∈ LTrominoTilingsOfYoungDiagrams.diagram [2, 2, 2] ↔ 1 ≤ r ∧ r ≤ 3) ∧ (4, 3) ∉ LTrominoTilingsOfYoungDiagrams.diagram [2, 2, 2] ∧ (1, 3) ∉ LTrominoTilingsOfYoungDiagrams.diagram [2, 2, 2] ∧ ∃ t ∈ LTrominoTilingsOfYoungDiagrams.Sanity.rectangleTiles, LTrominoTilingsOfYoungDiagrams.MeetsColumn t 2 ∧ LTrominoTilingsOfYoungDiagrams.MeetsColumn t 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Tileable",
+          "LTrominoTilingsOfYoungDiagrams.diagram"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_example",
+        "statement": "LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram [6, 5, 5, 5, 5, 1])"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition",
+          "LTrominoTilingsOfYoungDiagrams.Tileable",
+          "LTrominoTilingsOfYoungDiagrams.diagram"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.necessary_conditions_nonvacuous",
+        "statement": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows) (_ : LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram rows)), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.durfeeSide"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_of_five_square",
+        "statement": "LTrominoTilingsOfYoungDiagrams.durfeeSide [5, 5, 5, 5, 5] = 5"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.durfeeSide"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_of_staircase",
+        "statement": "LTrominoTilingsOfYoungDiagrams.durfeeSide [5, 4, 3, 2, 1] = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsTiling",
+          "LTrominoTilingsOfYoungDiagrams.Sanity.rectangleTiles",
+          "LTrominoTilingsOfYoungDiagrams.diagram"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.rectangle_tiling",
+        "statement": "LTrominoTilingsOfYoungDiagrams.IsTiling LTrominoTilingsOfYoungDiagrams.Sanity.rectangleTiles (LTrominoTilingsOfYoungDiagrams.diagram [2, 2, 2])"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.hook_partition",
+        "statement": "LTrominoTilingsOfYoungDiagrams.IsPartition [2, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
+          "LTrominoTilingsOfYoungDiagrams.ExceptionalTwo",
+          "LTrominoTilingsOfYoungDiagrams.ExceptionalThree"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.exception_examples",
+        "statement": "LTrominoTilingsOfYoungDiagrams.ExceptionalOne [3, 3, 3] ∧ LTrominoTilingsOfYoungDiagrams.ExceptionalTwo [5, 4, 3, 2, 1] ∧ LTrominoTilingsOfYoungDiagrams.ExceptionalThree [5, 4, 4, 4, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition",
+          "LTrominoTilingsOfYoungDiagrams.durfeeSide"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_bound_needs_exceptional",
+        "statement": "∃ (rows : List ℕ), LTrominoTilingsOfYoungDiagrams.IsPartition rows ∧ ¬LTrominoTilingsOfYoungDiagrams.durfeeSide rows ≤ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Region",
+          "LTrominoTilingsOfYoungDiagrams.Cell",
+          "LTrominoTilingsOfYoungDiagrams.diagram"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.hook_excludes_lower_corner",
+        "statement": "(2, 2) ∉ LTrominoTilingsOfYoungDiagrams.diagram [2, 1]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Tileable",
+          "LTrominoTilingsOfYoungDiagrams.diagram"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.hook_tileable",
+        "statement": "LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram [2, 1])"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Tileable",
+          "LTrominoTilingsOfYoungDiagrams.diagram"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_long_row",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram [7, 5, 5, 5, 5])"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.empty_list_not_partition",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.IsPartition []"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Region",
+          "LTrominoTilingsOfYoungDiagrams.Tile",
+          "LTrominoTilingsOfYoungDiagrams.IsTiling",
+          "LTrominoTilingsOfYoungDiagrams.OppositeNeighbours",
+          "LTrominoTilingsOfYoungDiagrams.Cell",
+          "LTrominoTilingsOfYoungDiagrams.MeetsColumn"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.closed_cut_witness",
+        "statement": "∃ (region : LTrominoTilingsOfYoungDiagrams.Region) (tiles : Finset LTrominoTilingsOfYoungDiagrams.Tile) (j : ℕ) (toward : ℕ) (away : ℕ), LTrominoTilingsOfYoungDiagrams.IsTiling tiles region ∧ LTrominoTilingsOfYoungDiagrams.OppositeNeighbours j toward away ∧ (∀ (r : ℕ), (r, j) ∈ region ↔ 1 ≤ r ∧ r ≤ 3) ∧ (4, toward) ∉ region ∧ ∀ t ∈ tiles, LTrominoTilingsOfYoungDiagrams.MeetsColumn t j → ¬LTrominoTilingsOfYoungDiagrams.MeetsColumn t away"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.B0",
+          "LTrominoTilingsOfYoungDiagrams.B1",
+          "LTrominoTilingsOfYoungDiagrams.B2"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.class_examples",
+        "statement": "LTrominoTilingsOfYoungDiagrams.B0 (5, 4, 3) ∧ LTrominoTilingsOfYoungDiagrams.B1 (5, 4, 4) ∧ LTrominoTilingsOfYoungDiagrams.B2 (5, 3, 3)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Region",
+          "LTrominoTilingsOfYoungDiagrams.Cell",
+          "LTrominoTilingsOfYoungDiagrams.Tile.cells",
+          "LTrominoTilingsOfYoungDiagrams.Sanity.upperTile"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.upper_tile_cell",
+        "statement": "(2, 1) ∈ LTrominoTilingsOfYoungDiagrams.Sanity.upperTile.cells"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition",
+          "LTrominoTilingsOfYoungDiagrams.rowLength"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_nonvacuous",
+        "statement": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows) (_ : 5 ≤ LTrominoTilingsOfYoungDiagrams.rowLength rows 4), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Tileable",
+          "LTrominoTilingsOfYoungDiagrams.diagram",
+          "LTrominoTilingsOfYoungDiagrams.BoundaryCondition"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_needs_large",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram [3, 3, 3]) ∧ 3 ∣ [3, 3, 3].sum ∧ LTrominoTilingsOfYoungDiagrams.BoundaryCondition [3, 3, 3]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Region",
+          "LTrominoTilingsOfYoungDiagrams.Cell",
+          "LTrominoTilingsOfYoungDiagrams.Tile.cells",
+          "LTrominoTilingsOfYoungDiagrams.Sanity.upperTile"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.upper_tile_missing_corner",
+        "statement": "(2, 2) ∉ LTrominoTilingsOfYoungDiagrams.Sanity.upperTile.cells"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.durfeeSide"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_of_three_square",
+        "statement": "LTrominoTilingsOfYoungDiagrams.durfeeSide [3, 3, 3] = 3"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition",
+          "LTrominoTilingsOfYoungDiagrams.Exceptional"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.exceptional_bound_nonvacuous",
+        "statement": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows) (_ : LTrominoTilingsOfYoungDiagrams.Exceptional rows), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Covered",
+          "LTrominoTilingsOfYoungDiagrams.rowLength"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.hook_covered",
+        "statement": "LTrominoTilingsOfYoungDiagrams.Covered fun (i j : ℕ) => j < LTrominoTilingsOfYoungDiagrams.rowLength [2, 1] i"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition",
+          "LTrominoTilingsOfYoungDiagrams.rowLength"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_partition",
+        "statement": "LTrominoTilingsOfYoungDiagrams.IsPartition [5, 5, 5, 5, 5] ∧ 5 ≤ LTrominoTilingsOfYoungDiagrams.rowLength [5, 5, 5, 5, 5] 4"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.IsPartition",
+          "LTrominoTilingsOfYoungDiagrams.rowLength"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.hook_classification_nonvacuous",
+        "statement": "∃ (rows : List ℕ) (_ : LTrominoTilingsOfYoungDiagrams.IsPartition rows) (_ : LTrominoTilingsOfYoungDiagrams.rowLength rows 1 ≤ 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.ExceptionalThree"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.hook_outside_third",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.ExceptionalThree [2, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.ExceptionalTwo"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.dog_ear_outside_second",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.ExceptionalTwo [4, 4, 4, 3]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.BoundaryCondition"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.hook_meets_boundary",
+        "statement": "LTrominoTilingsOfYoungDiagrams.BoundaryCondition [2, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.durfeeSide"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.three_square_lacks_side_four",
+        "statement": "LTrominoTilingsOfYoungDiagrams.durfeeSide [3, 3, 3] ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Region",
+          "LTrominoTilingsOfYoungDiagrams.diagram",
+          "LTrominoTilingsOfYoungDiagrams.Tile.cells",
+          "LTrominoTilingsOfYoungDiagrams.Sanity.upperTile"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.hook_cells",
+        "statement": "LTrominoTilingsOfYoungDiagrams.diagram [2, 1] = LTrominoTilingsOfYoungDiagrams.Sanity.upperTile.cells"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.rowLength"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.first_row_present",
+        "statement": "LTrominoTilingsOfYoungDiagrams.rowLength [3] 0 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.B1"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.b1_odd_base",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.B1 (4, 3, 3)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.rowLength"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.missing_second_part",
+        "statement": "LTrominoTilingsOfYoungDiagrams.rowLength [3] 1 = 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.columnHeight"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.column_two_has_two_cells",
+        "statement": "LTrominoTilingsOfYoungDiagrams.columnHeight [3, 2, 1] 2 = 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.ExceptionalOne"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.first_exception_misses_hook",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.ExceptionalOne [2, 1]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LTrominoTilingsOfYoungDiagrams.Tileable",
+          "LTrominoTilingsOfYoungDiagrams.diagram"
+        ],
+        "name": "LTrominoTilingsOfYoungDiagrams.Sanity.one_row_cannot_be_tiled",
+        "statement": "¬LTrominoTilingsOfYoungDiagrams.Tileable (LTrominoTilingsOfYoungDiagrams.diagram [3])"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "LTrominoTilingsOfYoungDiagrams.Sanity.class_examples",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.closed_cut_witness",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.column_two_has_two_cells",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_bound_needs_exceptional",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_of_five_square",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_of_staircase",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_of_three_square",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.exception_examples",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.exposed_column_nonvacuous",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_example",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_needs_large",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_partition",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.hook_cells",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.hook_classification_nonvacuous",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.hook_covered",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.hook_meets_boundary",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.hook_partition",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.hook_tileable",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.missing_second_part",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.necessary_conditions_nonvacuous",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.rectangle_tiling",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.three_square_exceptional",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.unguarded_cut_counterexample",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.upper_tile_cell"
+      ],
+      "negative": [
+        "LTrominoTilingsOfYoungDiagrams.Sanity.b0_even_base",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.b1_odd_base",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.b2_wrong_residue",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.column_three_has_fewer_cells",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.cut_without_closed_is_false",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.dog_ear_outside_second",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.empty_list_not_partition",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.empty_tiling_misses_hook",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.first_exception_misses_hook",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.first_row_present",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_long_row",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.hook_excludes_lower_corner",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.hook_outside_exceptions",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.hook_outside_third",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.increasing_rows_rejected",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.one_row_cannot_be_tiled",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.one_row_fails_boundary",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.one_row_not_covered",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.three_square_lacks_side_four",
+        "LTrominoTilingsOfYoungDiagrams.Sanity.upper_tile_missing_corner"
+      ]
+    }
+  },
+  "target": "LTrominoTilingsOfYoungDiagrams",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "LTrominoTilingsOfYoungDiagrams/Sanity.lean",
+  "source_files": 26,
+  "sources_sha256": "a72b6431b0aaa24982682a4e2ad67d36c0cad3fde3d0d290a2d16c38db043b35",
+  "per_file_sha256": {
+    "LTrominoTilingsOfYoungDiagrams.lean": "358751dc7a2fec7f4046f1c48fb213d67dda68bfe41e0916cf213f190acbda2d",
+    "LTrominoTilingsOfYoungDiagrams/Arms.lean": "9671b51cf30f6727a48ef71ba6be9b736b41c3f6858e67b558a40aa31248fecd",
+    "LTrominoTilingsOfYoungDiagrams/Base5.lean": "d6d33c0f9f1b65d11e3954b5b9760d1899ea992ab70bef98ec4a92ad2426547e",
+    "LTrominoTilingsOfYoungDiagrams/Base6.lean": "f910b64bc69fbf8b4cbd6e64dde14dfb66c93f23c668a193c023bbf4c0a38122",
+    "LTrominoTilingsOfYoungDiagrams/Base7.lean": "2277f27acbba63fc6a3864ab421ce2096e8a361b6e1431e6f00e5966e552dfcc",
+    "LTrominoTilingsOfYoungDiagrams/Base8.lean": "3b3a79e34829a3f80348fe7425f05b684bcb01001f7a9fa4b64bc5b8c0e64d69",
+    "LTrominoTilingsOfYoungDiagrams/Checks.lean": "1c0169a2968e0aa4ff4ff3d92e7d95dbe01aafeab41300d8549d580e5056cc23",
+    "LTrominoTilingsOfYoungDiagrams/Classification.lean": "c7f621b153200c8ad3baad2d3eb4c618184cb2a805a533edc161d246664f5ba2",
+    "LTrominoTilingsOfYoungDiagrams/Columns.lean": "b722cd21b977464b9d5f235d2d58a2cec8b1832308aec3ecf0b34ad00ee5d186",
+    "LTrominoTilingsOfYoungDiagrams/Cover.lean": "b1dcb6af187562f21378822e9a800f1e71324174a1e587a5c4cc6e0f375e7b9d",
+    "LTrominoTilingsOfYoungDiagrams/Cuts.lean": "73e55c66464cb2a6e28751fac1e7c53ff41c21d26050083d49144d7c21096f0f",
+    "LTrominoTilingsOfYoungDiagrams/Diagram.lean": "5294114cc86a13b011f68ccb3ddbe99938d1dd00d2c34bcf8d678d120629e0b2",
+    "LTrominoTilingsOfYoungDiagrams/Exceptional.lean": "5b1a14b5abbf4e7ba6cd176c436c153bbd6eb3d59fb6d205c80359ad42b15780",
+    "LTrominoTilingsOfYoungDiagrams/ExceptionalOne.lean": "98af423460893c73c844046f344c613297e6c49f279171895fdbd75017eb965d",
+    "LTrominoTilingsOfYoungDiagrams/FiveSquare.lean": "2facaa2f190cfe995657e9459ad284bba8eaba17f02b2f6e9a9df54065fb3605",
+    "LTrominoTilingsOfYoungDiagrams/HelperTests.lean": "b210e03f5db7f499ade28d75dbcc344196f7f8c4d0d664df49fe61d40bf38f2e",
+    "LTrominoTilingsOfYoungDiagrams/Hooks.lean": "26ba3f376e1bb7ce826f56e4bfb7da75b8be78bc30d53c4c82a8cd22a555c209",
+    "LTrominoTilingsOfYoungDiagrams/Necessity.lean": "d40440425b882e529572bfdecd32def3a5d102bd39ec644031e20d0cf7d5eff5",
+    "LTrominoTilingsOfYoungDiagrams/Sanity.lean": "aa6e4fce6110d15a679ad165c30658c2e14ce5bc7160a9806df063023868228f",
+    "LTrominoTilingsOfYoungDiagrams/SmallSquares.lean": "1884b6156fa5b80ba09ac765a0c40fa4ddd9e72544909614cf2e2f1918e7f6d5",
+    "LTrominoTilingsOfYoungDiagrams/SmallTables.lean": "2493ad89098b5fd00732198bd6e56d6e458187019734dcf7bb5135d6aba0a42d",
+    "LTrominoTilingsOfYoungDiagrams/Strip.lean": "4b4c2d5485eb73db39c00ccaafb0d131b03f7d08bf2092ed47d2768d24f3afe5",
+    "LTrominoTilingsOfYoungDiagrams/ThreeRows.lean": "d8bbe52336cc2ed0da181312ce2629b79ff43468500c798ec4f33dfc1c8b9a06",
+    "LTrominoTilingsOfYoungDiagrams/Transpose.lean": "91e203c39842bfb9987fa1ef9bd22ab2687742fb55d4606f38b4be4bc61e8b41",
+    "LTrominoTilingsOfYoungDiagrams/Verify.lean": "278dc0542aad1ba5c6674ffb13b8813c5da92df3e11b48518421429fa99350a9",
+    "LTrominoTilingsOfYoungDiagrams/Words.lean": "1dd34daae56d3198eb8b12b45029178f7cf1053b768300d4f6fcb33dfd3f79c6"
+  },
+  "inputs_sha256": {
+    "LTrominoTilingsOfYoungDiagrams/Verify.lean": "278dc0542aad1ba5c6674ffb13b8813c5da92df3e11b48518421429fa99350a9",
+    "LTrominoTilingsOfYoungDiagrams.lean": "358751dc7a2fec7f4046f1c48fb213d67dda68bfe41e0916cf213f190acbda2d",
+    "LTrominoTilingsOfYoungDiagrams/Arms.lean": "9671b51cf30f6727a48ef71ba6be9b736b41c3f6858e67b558a40aa31248fecd",
+    "LTrominoTilingsOfYoungDiagrams/Base5.lean": "d6d33c0f9f1b65d11e3954b5b9760d1899ea992ab70bef98ec4a92ad2426547e",
+    "LTrominoTilingsOfYoungDiagrams/Base6.lean": "f910b64bc69fbf8b4cbd6e64dde14dfb66c93f23c668a193c023bbf4c0a38122",
+    "LTrominoTilingsOfYoungDiagrams/Base7.lean": "2277f27acbba63fc6a3864ab421ce2096e8a361b6e1431e6f00e5966e552dfcc",
+    "LTrominoTilingsOfYoungDiagrams/Base8.lean": "3b3a79e34829a3f80348fe7425f05b684bcb01001f7a9fa4b64bc5b8c0e64d69",
+    "LTrominoTilingsOfYoungDiagrams/Checks.lean": "1c0169a2968e0aa4ff4ff3d92e7d95dbe01aafeab41300d8549d580e5056cc23",
+    "LTrominoTilingsOfYoungDiagrams/Classification.lean": "c7f621b153200c8ad3baad2d3eb4c618184cb2a805a533edc161d246664f5ba2",
+    "LTrominoTilingsOfYoungDiagrams/Columns.lean": "b722cd21b977464b9d5f235d2d58a2cec8b1832308aec3ecf0b34ad00ee5d186",
+    "LTrominoTilingsOfYoungDiagrams/Cover.lean": "b1dcb6af187562f21378822e9a800f1e71324174a1e587a5c4cc6e0f375e7b9d",
+    "LTrominoTilingsOfYoungDiagrams/Cuts.lean": "73e55c66464cb2a6e28751fac1e7c53ff41c21d26050083d49144d7c21096f0f",
+    "LTrominoTilingsOfYoungDiagrams/Diagram.lean": "5294114cc86a13b011f68ccb3ddbe99938d1dd00d2c34bcf8d678d120629e0b2",
+    "LTrominoTilingsOfYoungDiagrams/Exceptional.lean": "5b1a14b5abbf4e7ba6cd176c436c153bbd6eb3d59fb6d205c80359ad42b15780",
+    "LTrominoTilingsOfYoungDiagrams/ExceptionalOne.lean": "98af423460893c73c844046f344c613297e6c49f279171895fdbd75017eb965d",
+    "LTrominoTilingsOfYoungDiagrams/FiveSquare.lean": "2facaa2f190cfe995657e9459ad284bba8eaba17f02b2f6e9a9df54065fb3605",
+    "LTrominoTilingsOfYoungDiagrams/Hooks.lean": "26ba3f376e1bb7ce826f56e4bfb7da75b8be78bc30d53c4c82a8cd22a555c209",
+    "LTrominoTilingsOfYoungDiagrams/Necessity.lean": "d40440425b882e529572bfdecd32def3a5d102bd39ec644031e20d0cf7d5eff5",
+    "LTrominoTilingsOfYoungDiagrams/SmallSquares.lean": "1884b6156fa5b80ba09ac765a0c40fa4ddd9e72544909614cf2e2f1918e7f6d5",
+    "LTrominoTilingsOfYoungDiagrams/SmallTables.lean": "2493ad89098b5fd00732198bd6e56d6e458187019734dcf7bb5135d6aba0a42d",
+    "LTrominoTilingsOfYoungDiagrams/Strip.lean": "4b4c2d5485eb73db39c00ccaafb0d131b03f7d08bf2092ed47d2768d24f3afe5",
+    "LTrominoTilingsOfYoungDiagrams/ThreeRows.lean": "d8bbe52336cc2ed0da181312ce2629b79ff43468500c798ec4f33dfc1c8b9a06",
+    "LTrominoTilingsOfYoungDiagrams/Transpose.lean": "91e203c39842bfb9987fa1ef9bd22ab2687742fb55d4606f38b4be4bc61e8b41",
+    "LTrominoTilingsOfYoungDiagrams/Words.lean": "1dd34daae56d3198eb8b12b45029178f7cf1053b768300d4f6fcb33dfd3f79c6",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "068efe35dd866521c9eebc26af8b9866db3f7c3d02160207303d859fe01cf4ad"
+  },
+  "per_file_code_signatures": {
+    "LTrominoTilingsOfYoungDiagrams.lean": {
+      "code_sha256": "8529a9d401635a88c82ef9453987852d39d2a93120eca267cebb3636d0be7de6",
+      "code_lines": 23,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Arms.lean": {
+      "code_sha256": "72682d59d2f3183e6484d7c9462378702c54b2a735f5dd0c49c69d18097f63a6",
+      "code_lines": 272,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Base5.lean": {
+      "code_sha256": "b254f1a85a81dcc702892dc0cd76de921a86ea7c1e1275aafa5130e8fec24479",
+      "code_lines": 69,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Base6.lean": {
+      "code_sha256": "7e72ea2f8e69bd85370e65c313b432db7165f50bdc3fa1944e51e1709ec93634",
+      "code_lines": 88,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Base7.lean": {
+      "code_sha256": "14ef5d062592132a72038a5352f0f3dd07c453cc6aa86a99b7301bf41e4346cc",
+      "code_lines": 166,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Base8.lean": {
+      "code_sha256": "c747be525fb4760ab09610462ffbb93144b06c739c6edd1aa91fac6f513a6b24",
+      "code_lines": 348,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Checks.lean": {
+      "code_sha256": "bdd84e5a8311415fc60f4e2dbb7251d15d98c64b9c2802e41b93d7ddf7840978",
+      "code_lines": 46,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Classification.lean": {
+      "code_sha256": "38df44a672b907a5d5c36a5b17890fcb93c03c2369b82ddaced6e63d39056e64",
+      "code_lines": 405,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          310,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Columns.lean": {
+      "code_sha256": "aaa07427432812fe1e5b00fef7f5c38395c267036fad3745d63a3f17490bf7e7",
+      "code_lines": 299,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Cover.lean": {
+      "code_sha256": "74a2a2468f6ddcbf55d20714592e63f1d342666db38da4eb442bcd871a52ee77",
+      "code_lines": 379,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Cuts.lean": {
+      "code_sha256": "8ed2dd54e76859b1e2f18f6dd88dd760cede8627907c85ed3019475b02589016",
+      "code_lines": 149,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Diagram.lean": {
+      "code_sha256": "0ea8378c4110b5dd5713193d57fc89de5e94f57240441ee9ad3e1f82db41d453",
+      "code_lines": 62,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Exceptional.lean": {
+      "code_sha256": "0c6c31747805b375cc70ed21af69ce740ebb8fd71313cd016755e4ffe4273171",
+      "code_lines": 60,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/ExceptionalOne.lean": {
+      "code_sha256": "845964d485ffbd75ea8de25c9b180dc7d38db3629a62c46fa270d5482cd283fa",
+      "code_lines": 83,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/FiveSquare.lean": {
+      "code_sha256": "6d940f17ccb98fd59f82c20ac224ecdd98e2a68889cdbf750bf52c5a0111510f",
+      "code_lines": 393,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          378,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/HelperTests.lean": {
+      "code_sha256": "12a060829f9bf6aa070dd7d841ef4e0da614b00b4345221f64dc5b2222beb0f1",
+      "code_lines": 182,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "mod_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Hooks.lean": {
+      "code_sha256": "8cb7dcd0a738278600e7a98436ec73247232fb529d67bf9730688bbc73701149",
+      "code_lines": 62,
+      "doc_slots": [
+        [
+          46,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Necessity.lean": {
+      "code_sha256": "ff0c9113014447deb458fad343288e0caefad48c42a2363a714d2b88e90f33de",
+      "code_lines": 85,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Sanity.lean": {
+      "code_sha256": "0297a522e098f5b189fa9f26019680196af6d38af5b802a7c88334689f2faaed",
+      "code_lines": 160,
+      "doc_slots": [
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "mod_doc"
+        ],
+        [
+          149,
+          false,
+          "mod_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/SmallSquares.lean": {
+      "code_sha256": "e6dac19653bb15464eb035fa8a6a4c80e0cce6558f7d89b2e4158bc817343efd",
+      "code_lines": 293,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/SmallTables.lean": {
+      "code_sha256": "0c2b5f068c3a9bf4c81a0ab2a823a51946afd795c270a65e20f138ddaf7c9c56",
+      "code_lines": 105,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Strip.lean": {
+      "code_sha256": "216dc5eb3fb6277b92734523132f5cdb49bb9b21c7bf6c01c05db810a7922d96",
+      "code_lines": 53,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/ThreeRows.lean": {
+      "code_sha256": "79c3a083ea39af9483c215bffc8c230f43f724a749d52913793e2a328ad19d10",
+      "code_lines": 71,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Transpose.lean": {
+      "code_sha256": "0765af5f32be9c473f5d730219954c7edbc6928c93e32309fb95b8263679b0e9",
+      "code_lines": 37,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Verify.lean": {
+      "code_sha256": "4b8f687a019b208595b333b119f1fff8be9d9dc7edc16ff8082a53708a998395",
+      "code_lines": 132,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LTrominoTilingsOfYoungDiagrams/Words.lean": {
+      "code_sha256": "7b27494eba7f6b2c3c9f5129bb893f78136f1d9085ce69ec36c80e88f63c7d46",
+      "code_lines": 155,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "068efe35dd866521c9eebc26af8b9866db3f7c3d02160207303d859fe01cf4ad",
+    "lakefile.toml": "e16207407de7283c1d56f5fd8f828b7e39ba4ae70a8c60759b4d157d97bb263f"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "LTrominoTilingsOfYoungDiagrams.Sanity.increasing_rows_rejected",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.cut_without_closed_is_false",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.hook_outside_exceptions",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.one_row_not_covered",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.b0_even_base",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.classification_nonvacuous",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.column_three_has_fewer_cells",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.three_square_exceptional",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.b2_wrong_residue",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.empty_tiling_misses_hook",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.exposed_column_nonvacuous",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.one_row_fails_boundary",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.unguarded_cut_counterexample",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_example",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.necessary_conditions_nonvacuous",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_of_five_square",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_of_staircase",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.rectangle_tiling",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.hook_partition",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.exception_examples",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_bound_needs_exceptional",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.hook_excludes_lower_corner",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.hook_tileable",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_long_row",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.empty_list_not_partition",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.closed_cut_witness",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.class_examples",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.upper_tile_cell",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_nonvacuous",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_needs_large",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.upper_tile_missing_corner",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.durfee_of_three_square",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.exceptional_bound_nonvacuous",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.hook_covered",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_partition",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.hook_classification_nonvacuous",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.hook_outside_third",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.dog_ear_outside_second",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.hook_meets_boundary",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.three_square_lacks_side_four",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.hook_cells",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.first_row_present",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.b1_odd_base",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.missing_second_part",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.column_two_has_two_cells",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.first_exception_misses_hook",
+      "LTrominoTilingsOfYoungDiagrams.Sanity.one_row_cannot_be_tiled"
+    ],
+    "nonvacuous_witnesses": 3,
+    "positive_tests": 24,
+    "negative_tests": 20,
+    "errors": []
+  }
+}
