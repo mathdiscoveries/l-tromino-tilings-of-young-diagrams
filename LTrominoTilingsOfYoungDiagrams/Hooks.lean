@@ -56,8 +56,9 @@ private theorem hook_not_exceptional : ¬ Exceptional [2,1] := by
   · have len := congrArg List.length shape
     simp at len
 
-/-- Proposition 4.1 (C3). A nonempty partition with second row of length
-at most one has Durfee side one. Exactly the single L-tromino is tileable. -/
+/-- Proposition 4.1. For a nonempty partition with second row of length at most one, the diagram
+is tileable exactly when the partition is `(2,1)`, and conditions (a), (b) and (c) hold together
+exactly when it is `(2,1)`. -/
 theorem hook_classification (rows : List ℕ) (part : IsPartition rows) (hook : rowLength rows 1 ≤ 1) :
     (Tileable (diagram rows) ↔ rows = [2,1]) ∧
     ((3 ∣ rows.sum ∧ BoundaryCondition rows ∧ ¬ Exceptional rows) ↔ rows = [2,1]) := by

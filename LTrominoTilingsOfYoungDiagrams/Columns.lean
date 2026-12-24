@@ -138,7 +138,7 @@ theorem sweep_sound {n a b p c : ℕ} {ms : List ℕ} (sub : p &&& b = p)
       · exact Or.inr (Or.inl ⟨h.1,le h.2⟩)
       · exact Or.inr (Or.inr h)
 
-/-- Every covering arises from such a step. -/
+/-- If both masks are below `2^n`, every covering arises from such a step. -/
 theorem sweep_complete {n a b c : ℕ} {ms : List ℕ} (ha : a < 2^n) (hb : b < 2^n)
     (h : Covered (Cols c (a::b::ms))) :
     ∃ p, p &&& b = p ∧ cover n a (b ^^^ p) = true ∧ Covered (Cols (c+1) (p::ms)) := by

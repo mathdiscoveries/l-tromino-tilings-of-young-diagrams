@@ -10,8 +10,8 @@ public import LTrominoTilingsOfYoungDiagrams.Sanity
 /-!
 # Tests of the helper definitions
 
-`Sanity.lean` tests the definitions used in the three main statements. This file tests the
-definitions that only the proofs use, each with one test that holds and one that fails.
+`Sanity.lean` tests the definitions used in the three main statements. This file tests
+definitions that only the proofs use, most of them with one test that holds and one that fails.
 -/
 
 public section

@@ -12,7 +12,7 @@ public import LTrominoTilingsOfYoungDiagrams.Words
 
 The core has five columns. A few cells of the first row, given by a notch, may be left out, so
 that the number of remaining cells is a multiple of 3. These Boolean functions check that every
-arm and leg can be completed by a listed sweep of the core.
+listed arm state and leg state can be completed by a listed sweep of the core.
 -/
 
 @[expose] public section
@@ -54,7 +54,9 @@ and of the bite `q` in its last row. -/
 def coreCol (a U q j : ℕ) : ℕ :=
   full a ^^^ (bif U.testBit j then 1 else 0) ^^^ (bif q.testBit j then 2^(a-1) else 0)
 
-/-- The sweep in the entry is a covering of the core. -/
+/-- Check that the notch and its size are listed in `notches`, that the bite is below `2^5`, and
+that the sweep covers the core without the notch and the bite, except for exactly the cells of
+`e.last` in column 4. Those are left for the arm. -/
 def Entry.ok (a : ℕ) (e : Entry) : Bool :=
   (notches.any fun f => Nat.beq f.1 e.notch && Nat.beq f.2 e.count) && Nat.blt e.bite 32 &&
     chain (a+1) (coreCol a e.notch e.bite 0) ((List.range 4).map fun j =>
@@ -77,7 +79,9 @@ cells of `B` are added below. -/
 def stripCol (U B j : ℕ) : ℕ :=
   (15 ^^^ (bif U.testBit j then 1 else 0)) ||| (bif B.testBit j then 16 else 0)
 
-/-- The sweep in the entry is a covering of the first five columns of the strip. -/
+/-- Check that the notch and its size are listed in `notches`, and that the sweep covers the first
+five columns of the strip, given by `stripCol e.notch e.bite`, except for exactly the cells of
+`e.last` in column 4. Those are left for the columns further right. -/
 def Entry.stripOk (e : Entry) : Bool :=
   (notches.any fun f => Nat.beq f.1 e.notch && Nat.beq f.2 e.count) &&
     chain 5 (stripCol e.notch e.bite 0) ((List.range 4).map fun j =>
@@ -88,7 +92,7 @@ def stripClosed (T : Table) (arms : List (List BigState)) (all : List BigState) 
   ((List.range 6).all fun t => (arms.getD t []).all fun s => all.any s.same) &&
     all.all fun s => all.any (s.next T 4).same
 
-/-- Every state and every set `B` can be completed. -/
+/-- Every state and every set `B` from the list `notches` can be completed. -/
 def stripPairs (es : List Entry) (all : List BigState) : Bool :=
   all.all fun s => notches.all fun f => es.any fun e =>
     Nat.beq e.bite f.1 && Nat.beq (e.count % 3) ((20 + f.2 + s.rest) % 3) && s.m.testBit e.last

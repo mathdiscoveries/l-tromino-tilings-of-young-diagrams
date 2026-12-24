@@ -27,9 +27,12 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 * A tiling forces (a) and (b): `necessary_conditions`.
 * The case λ₂ ≤ 1 is `hook_classification`.
-* For Durfee side 2, 3 and 4, the columns to the right of the square and the rows below it are read
-  as words. A finite list of states describes every word, and the Lean kernel checks every pair of
-  states. The pairs without a tiling are the exceptional classes.
+* For Durfee side 2, 3 and 4, assume (b). The columns to the right of the square (the arm) and the
+  rows below it (the leg) are read as words, and a finite list of states describes every word. The
+  Lean kernel goes through every pair of an arm state and a leg state. The covering test applies to
+  the pairs whose total size, with the square, is divisible by 3: it decides whether a diagram whose
+  arm and leg have these states can be tiled. Under (a) and (b), the pairs without a tiling are
+  exactly the exceptional classes.
 * For λ₅ ≥ 5, an induction on the number of rows removes four rows at a time. The base cases use
   finite tables, also checked by the kernel.
 
@@ -42,7 +45,7 @@ No external result is assumed.
 * `LTrominoTilingsOfYoungDiagrams/`: the library. `Diagram.lean` has the definitions.
 * `LTrominoTilingsOfYoungDiagrams/Sanity.lean`: small tests of the definitions in the three statements, and
   a witness for the hypotheses of each theorem.
-* `LTrominoTilingsOfYoungDiagrams/HelperTests.lean`: small tests of the definitions that only the proofs use.
+* `LTrominoTilingsOfYoungDiagrams/HelperTests.lean`: small tests of definitions that only the proofs use.
 * `LTrominoTilingsOfYoungDiagrams/Verify.lean`: prints the axioms of the proved theorems.
 
 ## Build
@@ -72,6 +75,12 @@ Tyler B. Hughes. Apache License 2.0, see `LICENSE`. Archive page: <https://mathd
 - *"Polynomials from tilings of rectangles (arxiv:2605.03473)"* (`arXiv:2605.03473`) — Background prior-work reference surfaced in litsearch.
 - *"Tromino tilings of Domino-Deficient Rectangles (arxiv:cs/0606059)"* (`arXiv:cs/0606059`) — Background prior-work reference surfaced in litsearch.
 - *"Tromino Tilings with Pegs via Flow Networks (doi:10.1016/j.procs.2021.11.056)"* (`doi:10.1016/j.procs.2021.11.056`) — Background prior-work reference surfaced in litsearch.
+- **Chu and Johnsonbaugh** (1986), *"Tiling Deficient Boards with Trominoes"* (`doi:10.1080/0025570x.1986.11977218`) — Squares without one cell. If that is a corner cell, the region is, up to rotation, a special case of the classification. We did not read the paper.
+- *"Tiling Squares with Big Holes with L-trominoes"* (`doi:10.4169/college.math.j.48.4.259`) — Squares with a square hole. We did not read the full text.
+- *"Tiling rectangles with gaps by ribbon right trominoes"* (`doi:10.4236/ojdm.2017.72010`) — Rectangles with some cells taken out, tiled by L-trominoes in two of the four orientations. We read the abstract only.
+- *"Faultfree Tromino Tilings of Rectangles"* (`arXiv:math/0610925`) — Faultfree tilings of rectangles only. We read the abstract only.
+- *"Planar Graph Orientation Frameworks, Applied to KPlumber and Polyomino Tiling"* (`arXiv:2603.03488`) — Hardness proofs for tiling with trominoes. We read the abstract only.
+- *"Billiard Orbits in Young Diagrams: Medial Links, Bicycle Spaces, and Domino Tilings"* (`arXiv:2609.16533`) — Billiard paths in Young diagrams. Its title names domino tilings, not L-trominoes. We read the abstract only.
 
 The published Akagi et al. paper (doi:10.1016/j.tcs.2020.02.025) asks Open Problem 2. The decision procedure in [Hughes (2026)](https://doi.org/10.5281/zenodo.24692813) covers finite defect-free orthogonally convex regions. Here the ordinary Young diagrams have an explicit criterion. The rectangle theorem of Chu and Johnsonbaugh is known here only through Ash and Golomb (doi:10.1080/0025570X.2004.11953226) and Aanjaneya, Theorem 1. Aanjaneya's Theorem 3 covers removal of a corner domino for sides at least four and product two modulo three.
 

@@ -3,12 +3,888 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
   "files": [
     {
-      "path": ".zenodo.json",
-      "source_sha256": "e3b3ff2fc5a426a3e12da9fc211f77c1ef3d8549055e364bcb12065329af39ac",
-      "source_lines": 67,
-      "reader_sha256": "92a8a6acc530334c6223a328b282fa1ca21ca08025fde0467a64abe0b466414c",
-      "reader_lines": 82,
-      "summary": "standalone reader metadata export"
+      "path": "LTrominoTilingsOfYoungDiagrams/Arms.lean",
+      "source_sha256": "21b25f620b6afe0c76c2127b5694ada5861e11bac3dd94003c3c94022a297144",
+      "source_lines": 317,
+      "reader_sha256": "21b25f620b6afe0c76c2127b5694ada5861e11bac3dd94003c3c94022a297144",
+      "reader_lines": 317,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "9671b51cf30f6727a48ef71ba6be9b736b41c3f6858e67b558a40aa31248fecd",
+      "dossier_code_sha256": "72682d59d2f3183e6484d7c9462378702c54b2a735f5dd0c49c69d18097f63a6",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Base5.lean",
+      "source_sha256": "69ca80c41105747c0fead23c81e9c8c68d674a8a5abda37f847e63448c93fdeb",
+      "source_lines": 96,
+      "reader_sha256": "69ca80c41105747c0fead23c81e9c8c68d674a8a5abda37f847e63448c93fdeb",
+      "reader_lines": 96,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d6d33c0f9f1b65d11e3954b5b9760d1899ea992ab70bef98ec4a92ad2426547e",
+      "dossier_code_sha256": "b254f1a85a81dcc702892dc0cd76de921a86ea7c1e1275aafa5130e8fec24479",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Base6.lean",
+      "source_sha256": "73fc6207fc4e56020e66739cbbd9e310daffad859c7ad314075aead712c507a1",
+      "source_lines": 115,
+      "reader_sha256": "73fc6207fc4e56020e66739cbbd9e310daffad859c7ad314075aead712c507a1",
+      "reader_lines": 115,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f910b64bc69fbf8b4cbd6e64dde14dfb66c93f23c668a193c023bbf4c0a38122",
+      "dossier_code_sha256": "7e72ea2f8e69bd85370e65c313b432db7165f50bdc3fa1944e51e1709ec93634",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Base7.lean",
+      "source_sha256": "12337009dca748fc3f845e8969c5b08d0d0f27c2757bee4aa491cdf2a48d248e",
+      "source_lines": 193,
+      "reader_sha256": "12337009dca748fc3f845e8969c5b08d0d0f27c2757bee4aa491cdf2a48d248e",
+      "reader_lines": 193,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2277f27acbba63fc6a3864ab421ce2096e8a361b6e1431e6f00e5966e552dfcc",
+      "dossier_code_sha256": "14ef5d062592132a72038a5352f0f3dd07c453cc6aa86a99b7301bf41e4346cc",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Base8.lean",
+      "source_sha256": "ebcf501f9e50dec61e4eb142a437396a8ed2fe081dc97b95789fea48233ebbe7",
+      "source_lines": 375,
+      "reader_sha256": "ebcf501f9e50dec61e4eb142a437396a8ed2fe081dc97b95789fea48233ebbe7",
+      "reader_lines": 375,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3b3a79e34829a3f80348fe7425f05b684bcb01001f7a9fa4b64bc5b8c0e64d69",
+      "dossier_code_sha256": "c747be525fb4760ab09610462ffbb93144b06c739c6edd1aa91fac6f513a6b24",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Checks.lean",
+      "source_sha256": "b63d1e49ac47269bb4fa996fb9bd809a63c4d481aed71caf1522fb9af27c977b",
+      "source_lines": 100,
+      "reader_sha256": "b63d1e49ac47269bb4fa996fb9bd809a63c4d481aed71caf1522fb9af27c977b",
+      "reader_lines": 100,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1c0169a2968e0aa4ff4ff3d92e7d95dbe01aafeab41300d8549d580e5056cc23",
+      "dossier_code_sha256": "bdd84e5a8311415fc60f4e2dbb7251d15d98c64b9c2802e41b93d7ddf7840978",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Classification.lean",
+      "source_sha256": "82db4c0e57eeafb3d2f0db8cc9a284cbf7c3d2770dcf8924684e8999cbb772d4",
+      "source_lines": 443,
+      "reader_sha256": "82db4c0e57eeafb3d2f0db8cc9a284cbf7c3d2770dcf8924684e8999cbb772d4",
+      "reader_lines": 443,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c7f621b153200c8ad3baad2d3eb4c618184cb2a805a533edc161d246664f5ba2",
+      "dossier_code_sha256": "38df44a672b907a5d5c36a5b17890fcb93c03c2369b82ddaced6e63d39056e64",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          310,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Columns.lean",
+      "source_sha256": "20f95e2e4f57fe43aa5bcffeff48a53d7cb2efaebf643dbbbc8073bad02d9cd1",
+      "source_lines": 343,
+      "reader_sha256": "20f95e2e4f57fe43aa5bcffeff48a53d7cb2efaebf643dbbbc8073bad02d9cd1",
+      "reader_lines": 343,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b722cd21b977464b9d5f235d2d58a2cec8b1832308aec3ecf0b34ad00ee5d186",
+      "dossier_code_sha256": "aaa07427432812fe1e5b00fef7f5c38395c267036fad3745d63a3f17490bf7e7",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Cover.lean",
+      "source_sha256": "81691960aaf17edce934d533ffe17da582ce6788295c195439c7f604d7015fd1",
+      "source_lines": 447,
+      "reader_sha256": "81691960aaf17edce934d533ffe17da582ce6788295c195439c7f604d7015fd1",
+      "reader_lines": 447,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b1dcb6af187562f21378822e9a800f1e71324174a1e587a5c4cc6e0f375e7b9d",
+      "dossier_code_sha256": "74a2a2468f6ddcbf55d20714592e63f1d342666db38da4eb442bcd871a52ee77",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Cuts.lean",
+      "source_sha256": "6b0e0a71312f6033663e8a65dd8e556d8092e0bbee334fe4fa7a8536b4feb6db",
+      "source_lines": 180,
+      "reader_sha256": "6b0e0a71312f6033663e8a65dd8e556d8092e0bbee334fe4fa7a8536b4feb6db",
+      "reader_lines": 180,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "73e55c66464cb2a6e28751fac1e7c53ff41c21d26050083d49144d7c21096f0f",
+      "dossier_code_sha256": "8ed2dd54e76859b1e2f18f6dd88dd760cede8627907c85ed3019475b02589016",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/FiveSquare.lean",
+      "source_sha256": "26a803cf6de353302349e644c86b55aa4a29db4ef5a971bb24536e976e45f2e2",
+      "source_lines": 436,
+      "reader_sha256": "26a803cf6de353302349e644c86b55aa4a29db4ef5a971bb24536e976e45f2e2",
+      "reader_lines": 436,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2facaa2f190cfe995657e9459ad284bba8eaba17f02b2f6e9a9df54065fb3605",
+      "dossier_code_sha256": "6d940f17ccb98fd59f82c20ac224ecdd98e2a68889cdbf750bf52c5a0111510f",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          378,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/HelperTests.lean",
+      "source_sha256": "d4ed32899959cd0a3588ab1f1ea1d544b5181790aa1d0c7422d2d6e236bc425b",
+      "source_lines": 237,
+      "reader_sha256": "d4ed32899959cd0a3588ab1f1ea1d544b5181790aa1d0c7422d2d6e236bc425b",
+      "reader_lines": 237,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b210e03f5db7f499ade28d75dbcc344196f7f8c4d0d664df49fe61d40bf38f2e",
+      "dossier_code_sha256": "12a060829f9bf6aa070dd7d841ef4e0da614b00b4345221f64dc5b2222beb0f1",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "mod_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Hooks.lean",
+      "source_sha256": "b3ee5cece33a11b68d73596ccbcfdb1dfa49fa8d75391b0eb5721b65cc8b75f6",
+      "source_lines": 78,
+      "reader_sha256": "b3ee5cece33a11b68d73596ccbcfdb1dfa49fa8d75391b0eb5721b65cc8b75f6",
+      "reader_lines": 78,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "26ba3f376e1bb7ce826f56e4bfb7da75b8be78bc30d53c4c82a8cd22a555c209",
+      "dossier_code_sha256": "8cb7dcd0a738278600e7a98436ec73247232fb529d67bf9730688bbc73701149",
+      "dossier_doc_slots": [
+        [
+          46,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Necessity.lean",
+      "source_sha256": "32d691c2d6712f4353e2b5fd8003293b605f1b9409a34c03424baf7a9c1c43cf",
+      "source_lines": 103,
+      "reader_sha256": "32d691c2d6712f4353e2b5fd8003293b605f1b9409a34c03424baf7a9c1c43cf",
+      "reader_lines": 103,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d40440425b882e529572bfdecd32def3a5d102bd39ec644031e20d0cf7d5eff5",
+      "dossier_code_sha256": "ff0c9113014447deb458fad343288e0caefad48c42a2363a714d2b88e90f33de",
+      "dossier_doc_slots": [
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/SmallSquares.lean",
+      "source_sha256": "60fc7de40b074ddb4110d3b4a8f85fce4970cad7391b26ccd4e8a0469f66b924",
+      "source_lines": 329,
+      "reader_sha256": "60fc7de40b074ddb4110d3b4a8f85fce4970cad7391b26ccd4e8a0469f66b924",
+      "reader_lines": 329,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1884b6156fa5b80ba09ac765a0c40fa4ddd9e72544909614cf2e2f1918e7f6d5",
+      "dossier_code_sha256": "e6dac19653bb15464eb035fa8a6a4c80e0cce6558f7d89b2e4158bc817343efd",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/SmallTables.lean",
+      "source_sha256": "adb283b9568f86f820a16253b52204d2983538e08345f1404bc8aebfd8f30006",
+      "source_lines": 172,
+      "reader_sha256": "adb283b9568f86f820a16253b52204d2983538e08345f1404bc8aebfd8f30006",
+      "reader_lines": 172,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2493ad89098b5fd00732198bd6e56d6e458187019734dcf7bb5135d6aba0a42d",
+      "dossier_code_sha256": "0c2b5f068c3a9bf4c81a0ab2a823a51946afd795c270a65e20f138ddaf7c9c56",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "LTrominoTilingsOfYoungDiagrams/Words.lean",
+      "source_sha256": "f9e627f44c31c5f7ed857cc151887b199a0882b3333d4a9a481b8e82d77a3678",
+      "source_lines": 207,
+      "reader_sha256": "f9e627f44c31c5f7ed857cc151887b199a0882b3333d4a9a481b8e82d77a3678",
+      "reader_lines": 207,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1dd34daae56d3198eb8b12b45029178f7cf1053b768300d4f6fcb33dfd3f79c6",
+      "dossier_code_sha256": "7b27494eba7f6b2c3c9f5129bb893f78136f1d9085ce69ec36c80e88f63c7d46",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "LTrominoTilingsOfYoungDiagrams/fidelity-packet-record.json",
@@ -20,34 +896,34 @@
     },
     {
       "path": "LTrominoTilingsOfYoungDiagrams/fidelity.json",
-      "source_sha256": "b172652d9007d912670baefbae7966d38e0d86a7c54200291de8b8fe16bf9c00",
-      "source_lines": 97,
-      "reader_sha256": "0a5259c32df9c02f9e7c1c92368a0a3de83b512de8aa2213b1eab719db127570",
-      "reader_lines": 79,
+      "source_sha256": "7a718bf98ad1113c44f04e4d4cb8c5ebc460b357d0824384028f92e6e6c74eec",
+      "source_lines": 101,
+      "reader_sha256": "e53ee73a0909fb3b06c7de518a0923c8b7f149713570906b9c74e2325e3c602e",
+      "reader_lines": 83,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "LTrominoTilingsOfYoungDiagrams/receipt.json",
-      "source_sha256": "e969fd202282ea9eae53717493a23cf7a81d80ccb2c2434e2958316ff35bc0eb",
-      "source_lines": 2739,
-      "reader_sha256": "cd0d20e348e2dca059cccfc73cf35398d8732c79f29c0784413c8fd80017845b",
+      "source_sha256": "e0e3ef67a08f8531b7ab2dc7d7e268bc46cbe2aa0bdd8884fe876410a15ed911",
+      "source_lines": 2745,
+      "reader_sha256": "97d19d10facc52628ae868ba36e292073e1eb8ca92de96f6857180bbb2ad9a31",
       "reader_lines": 2486,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "aa0001826c3cd91df7dfc2e03b3621c1d6ffd8f0bf4157355472b4d61bcf508f",
-      "source_lines": 78,
-      "reader_sha256": "a5dbc44db738692b0df3a6f45056d9fa41f632f641928cea15b74d3bf886531d",
-      "reader_lines": 80,
+      "source_sha256": "4943f0ae804518e88af40a1486bd10af06086eb7859b08b98c839ee70d59153d",
+      "source_lines": 87,
+      "reader_sha256": "d05c94236190239f8891963e9ca8fc89e4bfe8bec48ea11b88acfcd64fe1ae58",
+      "reader_lines": 89,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "8f44a5a8bb8e1d424e57ca87513cbeeb310dbd0ae0218656940c9a5fac2095e9",
-      "source_lines": 172,
-      "reader_sha256": "9948735bc014d990c6b2f9d2e0ae8cceb98eb5a9a5dc8d91587c092b67dbe1ea",
-      "reader_lines": 172,
+      "source_sha256": "7f412c5a3c4c878f5a6b280b7c24d07353f47ab1d3728461939fe824b7fe5bfd",
+      "source_lines": 215,
+      "reader_sha256": "5f9e212bd6fd46c2a196bfe8072b45bc6ef9fcadc08fb350b155b549baa07e14",
+      "reader_lines": 215,
       "summary": "standalone reader metadata export"
     }
   ]

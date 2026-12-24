@@ -16,10 +16,10 @@ public import LTrominoTilingsOfYoungDiagrams.Strip
 /-!
 # Diagrams that contain a 5 × 5 square
 
-If at least nine rows have length 5 or more, the first four rows and the end of the fifth are
-swept off and the rest is smaller. Otherwise the core has between five and eight rows and the
-finite tables apply. The induction keeps a notch of at most two cells in the first row, so that
-it also covers sizes that are not multiples of 3.
+Assume condition (b). If at least nine rows have length 5 or more, the first four rows and the
+end of the fifth are swept off and the rest is smaller. Otherwise the core has between five and
+eight rows and the finite tables apply. The induction keeps a notch of at most two cells in the
+first row, so that it also covers sizes that are not multiples of 3.
 -/
 
 @[expose] public section
@@ -146,8 +146,9 @@ private theorem reach_bit (es : List Entry) (A : BigState) (u q : ℕ)
       · obtain ⟨x,m,r⟩ := ih h
         exact ⟨x, List.mem_cons_of_mem _ m, r⟩
 
-/-- The tables for a core with `a` rows cover every diagram with exactly `a` rows of length 5
-or more. -/
+/-- Given the tables for a core with `a ≥ 5` rows, every diagram that satisfies the boundary
+condition and has exactly `a` rows of length 5 or more is covered, except for one of the `notches`
+(possibly the empty one) in its first row. -/
 theorem base_cover {a : ℕ} {T TL : Table} {arms legs : List (List BigState)} {es : List Entry}
     (big : 5 ≤ a) (soundT : tableSound (a+1) T = true)
     (shutT : closed a (BigState.next T) BigState.same arms = true)

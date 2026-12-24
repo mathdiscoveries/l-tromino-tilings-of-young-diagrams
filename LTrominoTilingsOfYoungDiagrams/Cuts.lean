@@ -48,7 +48,8 @@ private theorem covering {ts : Finset Tile} {s : Region} (tiling : IsTiling ts s
   rw [← tiling.2] at hx
   exact Finset.mem_biUnion.mp hx
 
-/-- A tile covering a top-row cell also reaches the second row within one column. -/
+/-- If a tiled region has a cell in row 1 and column `j`, it has a cell in row 2 and some column `c`
+with `j ≤ c+1`. -/
 theorem IsTiling.next_row_at_top {tiles : Finset Tile} {region : Region}
     (tiling : IsTiling tiles region) {j : ℕ} (point : (1,j) ∈ region) :
     ∃ c, (2,c) ∈ region ∧ j ≤ c+1 := by

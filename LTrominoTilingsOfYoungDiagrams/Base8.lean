@@ -10,7 +10,8 @@ public import LTrominoTilingsOfYoungDiagrams.Checks
 /-!
 # Tables for a core with 8 rows and 5 columns
 
-The data below are only used through the checks at the end, which the kernel evaluates.
+The kernel evaluates the checks at the end. The case of `notched_five` with exactly 8 rows of length
+5 or more uses these checks, and also that the state of the empty word is in both state lists.
 -/
 
 @[expose] public section

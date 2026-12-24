@@ -1,17 +1,21 @@
 {
   "schema_version": 2,
+  "target": "LTrominoTilingsOfYoungDiagrams",
   "discipline": "pure-math",
-  "sources_sha256": "a72b6431b0aaa24982682a4e2ad67d36c0cad3fde3d0d290a2d16c38db043b35",
+  "sources_sha256": "f8b1c74aa6a9514d4ac5a3d0099801857304688ae9820b7a39f59b0c7de6b591",
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "scope": {
     "axiom_reports": 130,
     "specification_definitions": 32,
     "compared_theorems": 3,
     "supporting": 127,
-    "note": "Verify.lean queries the three compared theorems and 127 supporting results. The comparator separately checks 32 definition entries. The packet presents 21 named definitions. Auxiliary declarations such as HelperTests.cover_one_tile lack standalone #print axioms queries. Coverage counts only C1–C3 in the informal claim ledger."
+    "note": "Verify.lean requests 130 distinct axiom reports, including the 3 compared theorems and 127 supporting results. The comparator also checks 32 definition declarations. Some helpers have no standalone query, including the private small_three proof. The packet presents 21 definition entries."
   },
   "claims": [
     {
       "claim_id": "C1",
+      "id": "C1",
       "is_main": true,
       "informal_statement": "The diagram of λ can be tiled by L-trominoes if and only if (a) 3 divides\nn; (b) λ_1 ≤ λ_2 + 1 (with λ_2 = 0 when ℓ = 1) and at most one part of λ equals 1; and (c) λ is\nnot exceptional.",
       "lean_theorem": "LTrominoTilingsOfYoungDiagrams.classification",
@@ -20,10 +24,11 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "LTrominoTilingsOfYoungDiagrams.Sanity.classification_nonvacuous",
-      "justification": "Partitionhood is the sole premise. The iff uses total area, both boundary tests and the negation of the full E1/E2/E3 union. No bound on the number or lengths of parts enters."
+      "justification": "For every nonempty weakly decreasing list of positive parts the equivalence tests the full sum, both boundary clauses and the complement of E1 ∪ E2 ∪ E3. Missing parts default to zero. No eligibility condition is assumed."
     },
     {
       "claim_id": "C2",
+      "id": "C2",
       "is_main": true,
       "informal_statement": "If the diagram of λ contains the 5 × 5 square, that is λ_5 ≥ 5, then\nit can be tiled by L-trominoes if and only if (a) and (b) hold.",
       "lean_theorem": "LTrominoTilingsOfYoungDiagrams.five_square",
@@ -32,10 +37,11 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_nonvacuous",
-      "justification": "Index 4 is the fifth row with missing width zero. The only extra premise is width at least 5 there. Both implications use exactly (a) and (b) as the criterion."
+      "justification": "Index 4 denotes the fifth part. Its inclusive lower bound of 5 is equivalent to a 5 × 5 square by weak descent. Within that domain the equivalence retains exactly divisibility and both boundary tests."
     },
     {
       "claim_id": "C3",
+      "id": "C3",
       "is_main": true,
       "informal_statement": "Every exceptional λ has a Durfee square of side at most 4.",
       "lean_theorem": "LTrominoTilingsOfYoungDiagrams.exceptional_bound",
@@ -44,36 +50,34 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "LTrominoTilingsOfYoungDiagrams.Sanity.exceptional_bound_nonvacuous",
-      "justification": "Exceptionality and partitionhood suffice. The bounded maximum is the actual Durfee side, and the bound includes equality. No divisibility, boundary or tiling assumption is present."
+      "justification": "The only assumptions are a partition and membership in the full exceptional union. The maximum over fitting squares is bounded by 4, without area or boundary premises."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.B0",
       "kind": "modulo_operator",
-      "justification": "On naturals the positive moduli 3 and 2 test divisibility of p+q+r and oddness of r respectively. The E2 frame makes both triples positive."
+      "justification": "On naturals, remainder 0 modulo 3 of the whole sum means divisibility by 3. Remainder 1 modulo 2 of the third coordinate means odd."
     },
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.B1",
       "kind": "modulo_operator",
-      "justification": "The second entry q has remainder zero modulo 2. The equalities p = q+1 and q = r use no truncated subtraction."
+      "justification": "The second coordinate q has remainder 0 modulo 2, precisely evenness. The other equalities impose p = q + 1 and q = r."
     },
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.B2",
       "kind": "modulo_operator",
-      "justification": "The expression groups p+q before taking its natural remainder modulo 3. Remainder 2 and r = 3 are both required."
+      "justification": "The divisor is 3 and the dividend is p + q. Remainder 2 gives the specified congruence alongside r = 3."
     },
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
       "kind": "modulo_operator",
-      "justification": "Both parity tests use remainder 1 modulo 2. The length-three branch tests the third width. The width-three branch counts every part equal to 3, with no length constraint."
+      "justification": "Each test uses natural remainder 1 modulo 2. The operands are the third part in the three-row branch and the multiplicity of 3 in the width-three branch."
     },
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.durfeeSide",
       "kind": "junk_value_api",
-      "justification": "Zero satisfies the prefix test, so Nat.findGreatest always has a candidate. A square needs at least as many rows as its side. Weak decrease makes the prefix test equivalent to λ_k ≥ k for positive k. The upper endpoint is included."
+      "justification": "Zero always fits and lies in the search interval, so Nat.findGreatest always has a candidate. No square can exceed the row count. For positive k, weak descent makes the first k widths at least k exactly when the kth is. The threshold at 5 is proved by five_le_durfeeSide_iff."
     }
-  ],
-  "verdict": "PASS",
-  "blocking_reds": 0
+  ]
 }

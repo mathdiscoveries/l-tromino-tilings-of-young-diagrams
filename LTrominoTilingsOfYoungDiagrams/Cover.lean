@@ -13,8 +13,8 @@ import Mathlib.Tactic.Ring
 # Covering two neighbouring columns
 
 Cells are counted from 0 here. A finite set of cells in one column is a bit mask. The Boolean
-test `cover n a b` decides whether the masks `a` and `b`, placed in two neighbouring columns,
-are covered exactly by L-trominoes that all use both columns.
+test `cover n a b` decides whether the masks `a` and `b` below `2^n`, placed in two neighbouring
+columns, are covered exactly by L-trominoes that all use both columns.
 -/
 
 @[expose] public section
@@ -217,7 +217,9 @@ def Pair (r c a b i j : ℕ) : Prop :=
   r ≤ i ∧ ((j = c ∧ a.testBit (i-r) = true) ∨ (j = c+1 ∧ b.testBit (i-r) = true))
 
 /-- Decide whether masks `a` and `b` below `2^n` in two neighbouring columns have an exact
-cover by L-trominoes that use both columns. The lowest row settles the first tile. -/
+cover by L-trominoes that use both columns. The two low bits stand for the top row. If both are 0,
+the row is skipped. If one is 1, only one tile can cover the row, and if both are 1, two tiles
+are tried. -/
 def cover : ℕ → ℕ → ℕ → Bool
   | 0, a, b => Nat.beq a 0 && Nat.beq b 0
   | n+1, a, b =>
@@ -352,7 +354,7 @@ theorem cover_sound (n : ℕ) : ∀ a b r c : ℕ, cover n a b = true → Covere
     · exact join .se _ _ h (peel_se r c a b a0 b0 a1)
     · exact join .sw _ _ h (peel_sw r c a b a0 b0 b1)
 
-/-- `cover` accepts all masks that have an exact cover. -/
+/-- `cover n` accepts all masks below `2^n` that have an exact cover. -/
 theorem cover_complete (n : ℕ) : ∀ a b r c : ℕ, a < 2^n → b < 2^n →
     CoveredBy (fun t => t.col = c ∧ r ≤ t.row) (Pair r c a b) → cover n a b = true := by
   induction n with

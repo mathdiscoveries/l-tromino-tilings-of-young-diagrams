@@ -11,9 +11,11 @@ public import Mathlib.Data.List.Count
 /-!
 # Finite tables for words of column heights
 
-The columns past the core of a diagram have weakly decreasing heights, at most one of them
-equal to 1. Such a list is a word. The masks a word can absorb are computed by a finite table,
-and a finite list of states closed under adding a letter describes every word.
+If condition (b) holds, the columns past the core of a diagram have weakly decreasing heights, at
+most one of them equal to 1. Such a list is a word. A sound finite table gives only masks that a
+word can absorb. If it is also full at every height from 0 through `C ≤ n` and no letter exceeds
+`C`, it gives all of them below `2^n`. A finite list of states that contains the state of the empty
+word and is closed under adding a letter describes every word.
 -/
 
 @[expose] public section
@@ -77,8 +79,8 @@ theorem word_state {σ : Type} {C : ℕ} {next : ℕ → σ → σ} {same : σ �
 masks, written as a number whose bits are the members. -/
 abbrev Table := List (List (ℕ × ℕ))
 
-/-- The set of masks that a column of height `h` absorbs when the later columns absorb the
-masks in `m`. -/
+/-- The set of masks that, according to the table `T`, a column of height `h` absorbs when the
+later columns absorb the masks in `m`. -/
 def step (T : Table) (h m : ℕ) : ℕ :=
   (T.getD h []).foldr (fun e o => bif m.testBit e.1 then e.2 ||| o else o) 0
 
@@ -93,7 +95,10 @@ theorem testBit_step (T : Table) (h m a : ℕ) : (step T h m).testBit a = true �
     | false => rw [Bool.cond_false, ih]; simp [k]
     | true => rw [Bool.cond_true, Nat.testBit_or, Bool.or_eq_true, ih]; simp [k]
 
-/-- The set of masks in one column that the word `hs` of following columns absorbs. -/
+/-- The set of masks in one column that, according to the table `T`, the word `hs` of following
+columns absorbs. If `tableSound n T` and `tableFull n C T` hold and all letters are at most
+`C ≤ n`, its members below `2^n` are exactly the masks below `2^n` that the word absorbs
+(`bites_exact`). -/
 def bites (T : Table) (hs : List ℕ) : ℕ := hs.foldr (step T) 1
 
 /-- Every listed mask is absorbed. -/

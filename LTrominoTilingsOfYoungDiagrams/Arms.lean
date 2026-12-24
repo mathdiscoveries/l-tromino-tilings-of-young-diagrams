@@ -14,8 +14,10 @@ import Mathlib.Tactic.Ring
 # Core, arm and leg of a Young diagram
 
 Fix an `a × b` core. The arm holds the columns past the core and the leg the rows below it.
-Both are words in the sense of `Word`. A covering of the diagram splits along the last row of
-the core into a covering of the leg and a covering of the rest.
+Suppose that the first row below the core has length at most `b`. If condition (b) holds, both
+are words in the sense of `Word`. If `a ≥ 2`, a covering of the diagram splits along the last row
+of the core into a covering of the leg with some cells of that row of the diagram and a covering
+of the rest.
 -/
 
 @[expose] public section

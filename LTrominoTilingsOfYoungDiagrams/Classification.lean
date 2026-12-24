@@ -14,8 +14,8 @@ public import LTrominoTilingsOfYoungDiagrams.SmallSquares
 # The classification
 
 For a Durfee square of side 2, 3 or 4 the finite tables mark certain pairs of arm and leg as
-bad. Counting the letters 1, 2, 3 and 4 in both words shows that the bad pairs are exactly the
-exceptional partitions.
+bad. Counting the letters 1, 2, 3 and 4 in both words shows that, under conditions (a) and (b),
+the bad pairs are exactly the exceptional partitions.
 -/
 
 @[expose] public section

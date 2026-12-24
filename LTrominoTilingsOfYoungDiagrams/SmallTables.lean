@@ -10,8 +10,15 @@ public import LTrominoTilingsOfYoungDiagrams.Words
 /-!
 # Tables for cores of side 2, 3 and 4
 
-For each side `c` the list of states is closed under adding a letter, and every pair of an arm
-state and a leg state is settled: a covering exists exactly when the pair is not marked bad.
+For each side `c` the list of states is closed under adding a letter. The check `pairsChecked`
+goes through every pair of an arm state and a leg state. It tests only the pairs for which the
+total size of core, arm and leg is divisible by 3: such a pair must be marked bad exactly when the
+leg absorbs no bite that the core and the arm allow.
+
+This settles coverings for a diagram with Durfee side `c` whose arm and leg are words and whose
+size is divisible by 3: a covering exists exactly when its pair of states is not marked bad
+(`small_tileable`). `Classification.lean` identifies the bad pairs with the exceptional classes
+for partitions that satisfy conditions (a) and (b).
 -/
 
 @[expose] public section
@@ -60,7 +67,9 @@ def fits (T : Table) (c q : ℕ) (A : SmallState) : Bool :=
 def allowed (T : Table) (c : ℕ) (A : SmallState) : ℕ :=
   (List.range (2^(c+1))).foldr (fun q o => bif fits T c q A then 2^q ||| o else o) 0
 
-/-- Every pair of states with the right residue is tileable exactly when it is not bad. -/
+/-- Go through every pair of an arm state `A` and a leg state `L`. When `c*c + A.rest + L.rest` is
+zero modulo 3, that is, when the total size of core, arm and leg is divisible by 3, test that the
+pair is bad exactly when the leg absorbs no bite that the core and the arm allow. -/
 def pairsChecked (T : Table) (c : ℕ) (tab : List (List SmallState))
     (bad : ℕ → SmallState → ℕ → SmallState → Bool) : Bool :=
   (List.range (c+1)).all fun t => (tab.getD t []).all fun A =>
@@ -68,7 +77,8 @@ def pairsChecked (T : Table) (c : ℕ) (tab : List (List SmallState))
       !Nat.beq ((c*c + A.rest + L.rest) % 3) 0 ||
         (Nat.beq (allowed T c A &&& L.m) 0 == bad t A u L)
 
-/-- Pairs without a covering for `c = 2`: one of the words is `[1]`. -/
+/-- Pairs without a covering for `c = 2`, among those with total size divisible by 3: one of the
+words is `[1]`. -/
 def bad2 (t : ℕ) (_ : SmallState) (u : ℕ) (_ : SmallState) : Bool := Nat.beq t 1 || Nat.beq u 1
 
 /-- The three conditions on one word used in `bad3`. -/
@@ -78,7 +88,7 @@ def odd31 (s : SmallState) : Bool := Nat.beq s.one 1 && Nat.beq s.two 0 && Nat.b
 @[inherit_doc even3]
 def low3 (t : ℕ) (s : SmallState) : Bool := Nat.ble t 2 && Nat.beq s.rest 2
 
-/-- Pairs without a covering for `c = 3`. -/
+/-- Pairs without a covering for `c = 3`, among those with total size divisible by 3. -/
 def bad3 (t : ℕ) (A : SmallState) (u : ℕ) (L : SmallState) : Bool :=
   (Nat.beq u 0 && Nat.beq A.odd 0) || (Nat.beq t 0 && Nat.beq L.odd 0) ||
     (even3 A && even3 L) || (odd31 A && low3 u L) || (low3 t A && odd31 L)
@@ -87,7 +97,7 @@ def bad3 (t : ℕ) (A : SmallState) (u : ℕ) (L : SmallState) : Bool :=
 def even31 (t : ℕ) (s : SmallState) : Bool :=
   Nat.ble t 3 && Nat.beq s.one 1 && Nat.beq s.two 0 && Nat.beq s.odd 0
 
-/-- Pairs without a covering for `c = 4`. -/
+/-- Pairs without a covering for `c = 4`, among those with total size divisible by 3. -/
 def bad4 (t : ℕ) (A : SmallState) (u : ℕ) (L : SmallState) : Bool := even31 t A && even31 u L
 
 /-- For heights up to 4, all masks inside the column and the sets they lead to. -/

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Which Young diagrams L-trominoes tile: three exceptional classes, all with Durfee square at most 4"
-  description: "An L-tromino is a 2 by 2 square with one cell removed. We determine which Young diagrams can be tiled by L-trominoes. The diagram of a partition of n can be tiled exactly when 3 divides n, the first part exceeds the second by at most 1, at most one part equals 1, and the partition is outside three explicit exceptional classes. Every exceptional partition has a Durfee square of side at most 4. So a diagram that contains the 5 by 5 square can be tiled exactly when the first three conditions hold. Lean 4 proves all three statements without extra hypotheses. The cases of small Durfee side and the base cases of the induction use finite tables that the Lean kernel checks. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/l-tromino-tilings-of-young-diagrams"
+  description: "An L-tromino is a 2 by 2 square with one cell removed. We determine which Young diagrams can be tiled by L-trominoes. The diagram of a partition of n can be tiled exactly when 3 divides n, the first part exceeds the second (0 if there is none) by at most 1, at most one part equals 1, and the partition is outside three explicit exceptional classes. Every exceptional partition has a Durfee square of side at most 4. So a diagram that contains the 5 by 5 square can be tiled exactly when the first three conditions hold. Lean 4 proves all three statements without extra hypotheses. The cases of small Durfee side and the base cases of the induction use finite tables that the Lean kernel checks. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/l-tromino-tilings-of-young-diagrams"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -111,6 +111,49 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "LTileable_of_fat covers Young diagrams of area divisible by three with all nonzero part gaps and multiplicities at least 16. The 12-aligned and 3 by 2 grid theorems give further sufficient conditions. We read the statements only and did not build the library."
+  - title: "Tiling Deficient Boards with Trominoes"
+    authors: ["Chu", "Johnsonbaugh"]
+    id: "doi:10.1080/0025570x.1986.11977218"
+    type: paper
+    location: "https://doi.org/10.1080/0025570x.1986.11977218 (1986)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Squares without one cell. If that is a corner cell, the region is, up to rotation, a special case of the classification. We did not read the paper."
+  - title: "Tiling Squares with Big Holes with L-trominoes"
+    id: "doi:10.4169/college.math.j.48.4.259"
+    type: paper
+    location: "https://doi.org/10.4169/college.math.j.48.4.259"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Squares with a square hole. We did not read the full text."
+  - title: "Tiling rectangles with gaps by ribbon right trominoes"
+    id: "doi:10.4236/ojdm.2017.72010"
+    type: paper
+    location: "https://doi.org/10.4236/ojdm.2017.72010"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Rectangles with some cells taken out, tiled by L-trominoes in two of the four orientations. We read the abstract only."
+  - title: "Faultfree Tromino Tilings of Rectangles"
+    id: "arXiv:math/0610925"
+    type: paper
+    location: "https://arxiv.org/abs/math/0610925"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Faultfree tilings of rectangles only. We read the abstract only."
+  - title: "Planar Graph Orientation Frameworks, Applied to KPlumber and Polyomino Tiling"
+    id: "arXiv:2603.03488"
+    type: paper
+    location: "https://arxiv.org/abs/2603.03488"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Hardness proofs for tiling with trominoes. We read the abstract only."
+  - title: "Billiard Orbits in Young Diagrams: Medial Links, Bicycle Spaces, and Domino Tilings"
+    id: "arXiv:2609.16533"
+    type: paper
+    location: "https://arxiv.org/abs/2609.16533"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Billiard paths in Young diagrams. Its title names domino tilings, not L-trominoes. We read the abstract only."
 
 lean:
   version: "leanprover/lean4:v4.35.0"

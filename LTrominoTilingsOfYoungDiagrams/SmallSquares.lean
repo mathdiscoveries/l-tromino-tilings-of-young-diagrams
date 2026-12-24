@@ -11,8 +11,9 @@ public import LTrominoTilingsOfYoungDiagrams.SmallTables
 /-!
 # Diagrams whose Durfee square has side 2, 3 or 4
 
-A covering exists exactly when some bite of the leg is allowed by the core and the arm. The
-finite tables then turn this into the condition that the pair of states is not bad.
+Suppose that the arm and the leg are words, as they are under condition (b). A covering exists
+exactly when some bite of the leg is allowed by the core and the arm. When 3 divides the number of
+cells, the finite tables turn this into the condition that the pair of states is not bad.
 -/
 
 @[expose] public section

@@ -69,7 +69,7 @@ private theorem count_ones_below (rows : List ℕ) (sorted : rows.Pairwise (· �
       rw [List.count_cons_of_ne ne, List.length_cons]
       omega
 
-/-- Proposition 1.1 (C1). Every tileable partition satisfies the area and
+/-- Proposition 1.1. Every tileable partition satisfies the area and
 boundary conditions, with zero as the length of an absent second row. -/
 theorem necessary_conditions (rows : List ℕ) (part : IsPartition rows)
     (tileable : Tileable (diagram rows)) : 3 ∣ rows.sum ∧ BoundaryCondition rows := by
