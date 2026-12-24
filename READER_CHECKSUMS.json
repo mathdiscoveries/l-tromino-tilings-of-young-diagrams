@@ -896,18 +896,18 @@
     },
     {
       "path": "LTrominoTilingsOfYoungDiagrams/fidelity.json",
-      "source_sha256": "7a718bf98ad1113c44f04e4d4cb8c5ebc460b357d0824384028f92e6e6c74eec",
-      "source_lines": 101,
-      "reader_sha256": "e53ee73a0909fb3b06c7de518a0923c8b7f149713570906b9c74e2325e3c602e",
-      "reader_lines": 83,
+      "source_sha256": "4c2b36084df14ec5a8dab75c3cc469815bda295680a8d0e67ad3f47a0c94473b",
+      "source_lines": 97,
+      "reader_sha256": "d59e4819668718359f385ef496bee8bdd6cc2f329dd9ed5cc97c7bafc871f0a9",
+      "reader_lines": 79,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "LTrominoTilingsOfYoungDiagrams/receipt.json",
-      "source_sha256": "e0e3ef67a08f8531b7ab2dc7d7e268bc46cbe2aa0bdd8884fe876410a15ed911",
-      "source_lines": 2745,
-      "reader_sha256": "97d19d10facc52628ae868ba36e292073e1eb8ca92de96f6857180bbb2ad9a31",
-      "reader_lines": 2486,
+      "source_sha256": "a4b69fd63623cf74cc093567e3921a66fe7c7626d518828c9cbb768b04345611",
+      "source_lines": 2748,
+      "reader_sha256": "0654f834793cb39a2aac6418748eeaa8824cf6a8b9c225a117b721bc0fe6e342",
+      "reader_lines": 2487,
       "summary": "standalone reader metadata export"
     },
     {

@@ -1,20 +1,16 @@
 {
   "schema_version": 2,
-  "target": "LTrominoTilingsOfYoungDiagrams",
   "discipline": "pure-math",
   "sources_sha256": "f8b1c74aa6a9514d4ac5a3d0099801857304688ae9820b7a39f59b0c7de6b591",
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "scope": {
     "axiom_reports": 130,
     "specification_definitions": 32,
     "compared_theorems": 3,
     "supporting": 127,
-    "note": "Verify.lean requests 130 distinct axiom reports, including the 3 compared theorems and 127 supporting results. The comparator also checks 32 definition declarations. Some helpers have no standalone query, including the private small_three proof. The packet presents 21 definition entries."
+    "note": "Verify.lean names 130 distinct theorems for #print axioms, including 3 compared theorems and 127 supporting results. The local specification audit checked 3 theorems and 32 definition entries with zero mismatches. Palomar’s comparator.json lists 3 theorems in theorem_names and 0 definitions (definition_names is absent). The packet presents 21 definitions. Helpers such as the private small_two, small_three and small_four have no standalone axiom queries. The claim count covers C1–C3 in the informal claim ledger."
   },
   "claims": [
     {
-      "claim_id": "C1",
       "id": "C1",
       "is_main": true,
       "informal_statement": "The diagram of λ can be tiled by L-trominoes if and only if (a) 3 divides\nn; (b) λ_1 ≤ λ_2 + 1 (with λ_2 = 0 when ℓ = 1) and at most one part of λ equals 1; and (c) λ is\nnot exceptional.",
@@ -24,10 +20,9 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "LTrominoTilingsOfYoungDiagrams.Sanity.classification_nonvacuous",
-      "justification": "For every nonempty weakly decreasing list of positive parts the equivalence tests the full sum, both boundary clauses and the complement of E1 ∪ E2 ∪ E3. Missing parts default to zero. No eligibility condition is assumed."
+      "justification": "The only premise is IsPartition. Both directions use the sum, the two boundary tests with zero extension and the complement of the full E1–E3 union."
     },
     {
-      "claim_id": "C2",
       "id": "C2",
       "is_main": true,
       "informal_statement": "If the diagram of λ contains the 5 × 5 square, that is λ_5 ≥ 5, then\nit can be tiled by L-trominoes if and only if (a) and (b) hold.",
@@ -37,10 +32,9 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "LTrominoTilingsOfYoungDiagrams.Sanity.five_square_nonvacuous",
-      "justification": "Index 4 denotes the fifth part. Its inclusive lower bound of 5 is equivalent to a 5 × 5 square by weak descent. Within that domain the equivalence retains exactly divisibility and both boundary tests."
+      "justification": "Index 4 is the fifth part. The inclusive lower bound permits equality. Divisibility and both boundary tests stay inside the equivalence."
     },
     {
-      "claim_id": "C3",
       "id": "C3",
       "is_main": true,
       "informal_statement": "Every exceptional λ has a Durfee square of side at most 4.",
@@ -50,34 +44,36 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "LTrominoTilingsOfYoungDiagrams.Sanity.exceptional_bound_nonvacuous",
-      "justification": "The only assumptions are a partition and membership in the full exceptional union. The maximum over fitting squares is bounded by 4, without area or boundary premises."
+      "justification": "The only premises are partitionhood and membership in the exceptional union. The fifth-row bound and five_le_durfeeSide_iff give the stated maximum without an eligibility assumption."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.B0",
       "kind": "modulo_operator",
-      "justification": "On naturals, remainder 0 modulo 3 of the whole sum means divisibility by 3. Remainder 1 modulo 2 of the third coordinate means odd."
+      "justification": "Natural remainders modulo 3 and 2 test divisibility of p + q + r and oddness of r. Both divisors are positive."
     },
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.B1",
       "kind": "modulo_operator",
-      "justification": "The second coordinate q has remainder 0 modulo 2, precisely evenness. The other equalities impose p = q + 1 and q = r."
+      "justification": "With p = q + 1 and q = r, the natural remainder of q modulo 2 is zero exactly for even q."
     },
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.B2",
       "kind": "modulo_operator",
-      "justification": "The divisor is 3 and the dividend is p + q. Remainder 2 gives the specified congruence alongside r = 3."
+      "justification": "The fixed third entry is 3. The natural remainder 2 modulo 3 applies to p + q alone, as required."
     },
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.ExceptionalOne",
       "kind": "modulo_operator",
-      "justification": "Each test uses natural remainder 1 modulo 2. The operands are the third part in the three-row branch and the multiplicity of 3 in the width-three branch."
+      "justification": "The length-three branch tests the third part for oddness. The width-three branch tests the count of parts equal to 3. Each uses natural remainder 1 modulo 2."
     },
     {
       "declaration": "LTrominoTilingsOfYoungDiagrams.durfeeSide",
       "kind": "junk_value_api",
-      "justification": "Zero always fits and lies in the search interval, so Nat.findGreatest always has a candidate. No square can exceed the row count. For positive k, weak descent makes the first k widths at least k exactly when the kth is. The threshold at 5 is proved by five_le_durfeeSide_iff."
+      "justification": "Zero always satisfies the bounded predicate, so Nat.findGreatest has a candidate. A positive partition admits 1. No square can exceed the list length, and weak descent makes the first k widths at least k exactly when the kth width is at least k for positive k."
     }
-  ]
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
 }
