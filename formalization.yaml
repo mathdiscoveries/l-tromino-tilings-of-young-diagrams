@@ -193,7 +193,7 @@ automation:
       models: []
       framework: "Lean 4 and Mathlib"
       tool_setup: "Lean checks the proofs and reports the axioms of the proved statements."
-      prompting_notes: "The listed model wrote the final statements and prepared this package. Some of the proofs come from earlier sessions whose model version is not recorded."
+      prompting_notes: "AI systems wrote the final Lean statements and prepared this package. The project records the model used for that step internally and omits model identifiers from the reader copy. Some proofs come from earlier sessions for which the model version was not recorded."
   notes: "AI systems handled mathematical discovery, proof drafting and the Lean 4 formalization. The mechanical checking is done by the Lean 4 kernel through lake build, and Verify.lean reports the axioms of the proved theorems. The human author built and operated the workflow and oversees release decisions."
 
 fidelity:

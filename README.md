@@ -23,6 +23,10 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 | `five_square` | the case λ₅ ≥ 5 | `FiveSquare.lean` |
 | `exceptional_bound` | exceptional partitions have Durfee side at most 4 | `Exceptional.lean` |
 
+The Palomar configuration in `comparator.json` lists these three theorems and no definitions.
+The 32 definition checks reported in the local audit compare the specification with the library.
+The 130 axiom reports from the proved library cover the three listed theorems and 127 supporting results.
+
 ## How the proof goes
 
 * A tiling forces (a) and (b): `necessary_conditions`.
