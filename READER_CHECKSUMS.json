@@ -11,6 +11,14 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CITATION.cff",
+      "source_sha256": "8e8e060c97d56dd9c45a9319188632891bbaaf14f55d3263dae1393f72d59f35",
+      "source_lines": 10,
+      "reader_sha256": "4bfdd70997be371a5e3068136397068961c1537d4465b623f89b9a1c5be84c40",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "LTrominoTilingsOfYoungDiagrams/Arms.lean",
       "source_sha256": "21b25f620b6afe0c76c2127b5694ada5861e11bac3dd94003c3c94022a297144",
       "source_lines": 317,
