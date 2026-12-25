@@ -64,7 +64,7 @@ sources:
     location: "arXiv:1710.04640, Theorem 3 and Open Problem 2"
     relationship: background
     author_endorsement: n/a
-    note: "L-tromino tilings of Aztec rectangles, a different family of regions."
+    note: "L-tromino tilings of Aztec rectangles, a different family of regions. Theorem 23 (arXiv version 4) shows that splitting each cell of a connected region of k cells into four gives a tileable region if and only if three divides k; the regions so obtained include the Young diagrams whose row lengths and row multiplicities are all even."
   - title: "Tiling Ferrers Diagrams (arxiv:2312.06698)"
     id: "arXiv:2312.06698"
     type: paper
@@ -126,13 +126,22 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Squares with a square hole. We did not read the full text."
+  - title: "Tromino and Tetronimo Tilings"
+    authors: ["Béla Bollobás"]
+    id: "doi:10.1017/9781108973885.036"
+    type: book
+    location: "The Art of Mathematics – Take Two (2022), Chapter 32, p. 123"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Squares whose side is a power of two, without one cell. If that is a corner cell, the region is, up to rotation, a special case of the classification. We read only the publisher's preview of p. 123."
   - title: "Tiling rectangles with gaps by ribbon right trominoes"
+    authors: ["Premalatha Junius", "Viorel Nitica"]
     id: "doi:10.4236/ojdm.2017.72010"
     type: paper
     location: "https://doi.org/10.4236/ojdm.2017.72010"
     relationship: background
     author_endorsement: not-contacted
-    note: "Rectangles with some cells taken out, tiled by L-trominoes in two of the four orientations. We read the abstract only."
+    note: "Rectangles with some cells taken out, tiled by L-trominoes in two of the four orientations. We read the full text: Theorem 1.2 and Lemma 2.1 tile the 3k by 2l and 6k by 2l+1 rectangles, and Theorem 3.1 a 6p+1 by 6q+1 rectangle less a corner cell (pp. 88–94)."
   - title: "Faultfree Tromino Tilings of Rectangles"
     id: "arXiv:math/0610925"
     type: paper
