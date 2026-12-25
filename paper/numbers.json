@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "strip",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "pairs": {
+      "auxiliary": false,
+      "key": "pairs",
+      "note": "Ordered small states with valid area",
+      "ratio": null,
+      "raw": "2146",
+      "tex": "2146",
+      "word": "two thousand one hundred forty-six"
+    }
+  }
+}
