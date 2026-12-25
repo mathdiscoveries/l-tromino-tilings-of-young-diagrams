@@ -37,8 +37,9 @@ The 130 axiom reports from the proved library cover the three listed theorems an
   the pairs whose total size, with the square, is divisible by 3: it decides whether a diagram whose
   arm and leg have these states can be tiled. Under (a) and (b), the pairs without a tiling are
   exactly the exceptional classes.
-* For λ₅ ≥ 5, an induction on the number of rows removes four rows at a time. The base cases use
-  finite tables, also checked by the kernel.
+* For λ₅ ≥ 5, an induction on the number of rows removes four rows at a time. Both this step
+  (`Strip.lean`) and the base cases (`Base5.lean` to `Base8.lean`) use finite tables, also checked
+  by the kernel.
 
 No external result is assumed.
 

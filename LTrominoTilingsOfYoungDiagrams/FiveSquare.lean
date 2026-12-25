@@ -17,9 +17,10 @@ public import LTrominoTilingsOfYoungDiagrams.Strip
 # Diagrams that contain a 5 × 5 square
 
 Assume condition (b). If at least nine rows have length 5 or more, the first four rows and the
-end of the fifth are swept off and the rest is smaller. Otherwise the core has between five and
-eight rows and the finite tables apply. The induction keeps a notch of at most two cells in the
-first row, so that it also covers sizes that are not multiples of 3.
+end of the fifth are swept off by the finite tables in `Strip.lean`, and the rest is smaller.
+Otherwise the core has between five and eight rows and the finite tables in `Base5.lean` to
+`Base8.lean` apply. The kernel checks all these tables. The induction keeps a notch of at most two
+cells in the first row, so that it also covers sizes that are not multiples of 3.
 -/
 
 @[expose] public section

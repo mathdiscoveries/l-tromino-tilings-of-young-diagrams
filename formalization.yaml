@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Which Young diagrams L-trominoes tile: three exceptional classes, all with Durfee square at most 4"
-  description: "An L-tromino is a 2 by 2 square with one cell removed. We determine which Young diagrams can be tiled by L-trominoes. The diagram of a partition of n can be tiled exactly when 3 divides n, the first part exceeds the second (0 if there is none) by at most 1, at most one part equals 1, and the partition is outside three explicit exceptional classes. Every exceptional partition has a Durfee square of side at most 4. So a diagram that contains the 5 by 5 square can be tiled exactly when the first three conditions hold. Lean 4 proves all three statements without extra hypotheses. The cases of small Durfee side and the base cases of the induction use finite tables that the Lean kernel checks. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/l-tromino-tilings-of-young-diagrams"
+  description: "An L-tromino is a 2 by 2 square with one cell removed. We determine which Young diagrams can be tiled by L-trominoes. The diagram of a partition of n can be tiled exactly when 3 divides n, the first part exceeds the second (0 if there is none) by at most 1, at most one part equals 1, and the partition is outside three explicit exceptional classes. Every exceptional partition has a Durfee square of side at most 4. So a diagram that contains the 5 by 5 square can be tiled exactly when the first three conditions hold. Lean 4 proves all three statements without extra hypotheses. The cases of small Durfee side, and both the base cases and the four-row step of the induction, use finite tables that the Lean kernel checks. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/l-tromino-tilings-of-young-diagrams"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -61,7 +61,7 @@ sources:
       - "Marcos Villagra"
     id: "https://doi.org/10.1016/j.tcs.2020.02.025"
     type: paper
-    location: "arXiv:1710.04640, Theorem 3 and Open Problem 2"
+    location: "arXiv:1710.04640, Theorems 3 and 23 and Open Problem 2"
     relationship: background
     author_endorsement: n/a
     note: "L-tromino tilings of Aztec rectangles, a different family of regions. Theorem 23 (arXiv version 4) shows that splitting each cell of a connected region of k cells into four gives a tileable region if and only if three divides k; the regions so obtained include the Young diagrams whose row lengths and row multiplicities are all even."

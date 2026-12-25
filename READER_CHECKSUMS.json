@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "c691553658cf67971e450facc48d46f90d231c50e3f98ce290d675e09a2cd2b8",
+      "source_sha256": "1427b8c1156fb41ea49cda786ea10e6c9aed7a24df600c0ecd2f83ab45d39b41",
       "source_lines": 112,
-      "reader_sha256": "d3da4b631ed8ca7505d56ca7770cb7a76b3db29690494260cebaa68cffd082a2",
+      "reader_sha256": "2283512325af35c87636a19b2c3075f658f27aedc3fca221a4268e7ed14f835b",
       "reader_lines": 117,
       "summary": "standalone reader metadata export"
     },
@@ -542,12 +542,12 @@
     },
     {
       "path": "LTrominoTilingsOfYoungDiagrams/FiveSquare.lean",
-      "source_sha256": "26a803cf6de353302349e644c86b55aa4a29db4ef5a971bb24536e976e45f2e2",
-      "source_lines": 436,
-      "reader_sha256": "26a803cf6de353302349e644c86b55aa4a29db4ef5a971bb24536e976e45f2e2",
-      "reader_lines": 436,
+      "source_sha256": "566de7d77410c5851a80c1b4567e2ad4811e7d408f65197342c3abb27f5aab22",
+      "source_lines": 437,
+      "reader_sha256": "566de7d77410c5851a80c1b4567e2ad4811e7d408f65197342c3abb27f5aab22",
+      "reader_lines": 437,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "2facaa2f190cfe995657e9459ad284bba8eaba17f02b2f6e9a9df54065fb3605",
+      "dossier_sha256": "26a803cf6de353302349e644c86b55aa4a29db4ef5a971bb24536e976e45f2e2",
       "dossier_code_sha256": "6d940f17ccb98fd59f82c20ac224ecdd98e2a68889cdbf750bf52c5a0111510f",
       "dossier_doc_slots": [
         [
@@ -906,31 +906,31 @@
       "path": "LTrominoTilingsOfYoungDiagrams/fidelity.json",
       "source_sha256": "4c2b36084df14ec5a8dab75c3cc469815bda295680a8d0e67ad3f47a0c94473b",
       "source_lines": 97,
-      "reader_sha256": "d59e4819668718359f385ef496bee8bdd6cc2f329dd9ed5cc97c7bafc871f0a9",
-      "reader_lines": 79,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "5fd7a8414c9e30f42c2872db203bfc09bfda6343b35582ef3fe75c6aa203b5bc",
+      "reader_lines": 80,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "LTrominoTilingsOfYoungDiagrams/receipt.json",
-      "source_sha256": "a4b69fd63623cf74cc093567e3921a66fe7c7626d518828c9cbb768b04345611",
-      "source_lines": 2748,
-      "reader_sha256": "0654f834793cb39a2aac6418748eeaa8824cf6a8b9c225a117b721bc0fe6e342",
+      "source_sha256": "1a04d98dd80222e5e6e3f3ff372962e4a7a8ccecc1263de20c31e3ca99dca3cf",
+      "source_lines": 2792,
+      "reader_sha256": "b55fba0033ad53921db02a4c315e6281e8c30fd1fba7d8e503a8d476fd67b1ad",
       "reader_lines": 2487,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "537211ade788a5a29c44c7ebf61c91682f18d49c05e873224e56f028526561d8",
-      "source_lines": 92,
-      "reader_sha256": "34133aab1f3156814e6abb16e7dfe0c08c5ccf430d9300d3f046b9a8dbd2bddc",
-      "reader_lines": 94,
+      "source_sha256": "3cd07c6d4ac5b73a85f82f498b5e15799abfcdb477e372b1c277191dd32409bf",
+      "source_lines": 93,
+      "reader_sha256": "5161c0249ce625a77ccb23a5e0b73a510105033d7189bbc4e727480b15799627",
+      "reader_lines": 95,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "5b1cdc1882c06d7a4d8600cb5976431aa8e1dce3c67f287d9fefb8f5db1619f2",
+      "source_sha256": "b0ffbb07f07ab70755e0da62a0dba9f4acebe6fdfd1580c21bff1af582204a91",
       "source_lines": 224,
-      "reader_sha256": "e14e947b73e27d84a6bc347946a8165fc3d1baead3c15427a5e32fb107e095ef",
+      "reader_sha256": "a04a5b1d350dfe86c4995fe2b26af078912fd1ace1e89793dcc1a466d722cec5",
       "reader_lines": 224,
       "summary": "standalone reader metadata export"
     }
