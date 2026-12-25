@@ -18,12 +18,12 @@ sources:
   - title: "Which Young diagrams L-trominoes tile: three exceptional classes, all with Durfee square at most 4"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/l-tromino-tilings-of-young-diagrams"
+    id: "https://doi.org/10.5281/zenodo.25639446"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/l-tromino-tilings-of-young-diagrams"
+    location: "https://doi.org/10.5281/zenodo.25639446"
     relationship: other
     author_endorsement: participated
-    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/l-tromino-tilings-of-young-diagrams."
   - title: "Tiling Deficient Rectangles with Trominoes"
     authors:
       - "J. Marshall Ash"
