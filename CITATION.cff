@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Which Young diagrams L-trominoes tile: three exceptional classes, all with Durfee square at most 4"
+title: "Classification of Young diagrams tileable by L-trominoes"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

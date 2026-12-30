@@ -1,4 +1,4 @@
-# Which Young diagrams L-trominoes tile: three exceptional classes, all with Durfee square at most 4
+# Classification of Young diagrams tileable by L-trominoes
 
 A Lean 4 formalization. All three statements are proved, without extra hypotheses.
 
